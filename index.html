@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101d35"><meta name="description" content="Ronahî - مواقيت الصلاة واتجاه القبلة والأذكار">
+<meta name="theme-color" content="#061713"><meta name="description" content="Ronahî — رفيقك للصلاة والقرآن والأذكار والقبلة بتصميم إسلامي عصري">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Ronahî</title>
 <style>
@@ -561,6 +561,594 @@ body[data-theme="light"] .monthly-launch-copy small{color:#55718a}
 @media(max-width:360px){.tabs{padding-left:5px;padding-right:5px}.tab{font-size:9px}.tab .ico{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.page.active{animation:none}.tab,.tab .ico{transition:none}}
 
+
+/* Ronahî usability refresh: consistent layout, readable controls and direct access */
+:root{--radius-card:20px;--control-height:46px}
+html{scroll-behavior:smooth}
+button,select,input{font:inherit}
+button{touch-action:manipulation}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.page{padding-bottom:14px}
+.page>h2,.page>h3{line-height:1.5}
+.card{border-radius:var(--radius-card);padding:18px;box-shadow:0 8px 24px #00000012}
+.btn,.iconbtn,.field,select.field,input.field{min-height:var(--control-height)}
+.btn{cursor:pointer;transition:transform .14s,filter .14s}
+.btn:active{transform:scale(.98);filter:brightness(.96)}
+.field,select.field,input.field{border-radius:13px}
+.sectionhead{gap:10px}
+.sectionhead h3{line-height:1.5}
+.tabs{padding:7px 7px calc(7px + env(safe-area-inset-bottom))}
+.tabrow{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.tab{min-width:0;min-height:58px;padding:7px 1px;font-size:clamp(9px,2.5vw,11px);line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap}
+.tab .ico{font-size:19px;line-height:1.2;margin:0}
+.quick-access{margin:18px 0 12px;padding:15px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#ffffff0a,#ffffff03)}
+.quick-access-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 12px}
+.quick-access-heading h3{font-size:15px;margin:0}
+.quick-access-heading span{font-size:11px;color:var(--muted)}
+.quick-access-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quick-access-item{min-width:0;min-height:82px;padding:10px;border:1px solid var(--line);border-radius:15px;background:#ffffff08;color:var(--txt);display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:9px;text-align:right;cursor:pointer}
+.quick-symbol{grid-row:1/3;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#e9bd6818;color:var(--gold2);font-size:20px}
+.quick-access-item strong{font-size:12px;align-self:end;line-height:1.5}
+.quick-access-item small{font-size:10px;color:var(--muted);align-self:start;margin-top:2px}
+.quick-access-item:active{background:#e9bd6818;transform:scale(.985)}
+@media(min-width:420px){.quick-access-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){.app{padding-left:12px;padding-right:12px}.tabs{padding-left:4px;padding-right:4px}.tab{font-size:9px}.tab .ico{font-size:17px}.quick-access{padding:11px}.quick-access-item{padding:8px;min-height:76px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ==========================================================
+   RONAHÎ CINEMATIC 3D DESIGN SYSTEM — v1.9
+   Visual-only layer: preserves existing app logic and content.
+   ========================================================== */
+:root{
+ --cinema-depth:0 24px 60px #0005;
+ --cinema-edge:color-mix(in srgb,var(--gold) 30%,transparent);
+ --cinema-glass:color-mix(in srgb,var(--panel) 82%,transparent);
+ --cinema-glow:color-mix(in srgb,var(--gold) 22%,transparent);
+ --cinema-radius:22px;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+ isolation:isolate;
+ background-color:var(--bg);
+ background-image:
+  radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 34%),
+  radial-gradient(ellipse at 88% 32%,color-mix(in srgb,var(--panel2) 75%,transparent),transparent 38%),
+  radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 42%);
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+ background-image:
+  radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 100%),
+  radial-gradient(1px 1px at 76% 12%,#fff 50%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 88% 64%,var(--gold2) 50%,transparent 100%),
+  radial-gradient(1px 1px at 26% 78%,#fff 50%,transparent 100%),
+  radial-gradient(1px 1px at 61% 91%,#fff 50%,transparent 100%);
+ background-size:280px 260px,340px 300px,410px 370px,300px 340px,390px 420px;
+}
+.app{perspective:1200px}
+.page{position:relative;transform-style:preserve-3d;isolation:isolate}
+.page.active{animation:cinema-page-in .48s cubic-bezier(.2,.75,.2,1) both}
+.page:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;top:4px;left:8%;right:8%;height:190px;
+ border-radius:50%;filter:blur(55px);opacity:.14;
+ background:radial-gradient(ellipse,var(--gold),transparent 68%);
+}
+@keyframes cinema-page-in{from{opacity:0;transform:translateY(13px) rotateX(1.2deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+.ref-head{position:relative;padding:20px 5px 22px;margin-bottom:5px}
+.ref-head h2,.tasbih-heading h2{font-size:clamp(21px,5vw,27px);letter-spacing:-.35px;text-shadow:0 3px 20px #0005}
+.ref-head:after{content:"";position:absolute;bottom:8px;right:4px;width:74px;height:2px;border-radius:5px;background:linear-gradient(90deg,var(--gold),transparent);box-shadow:0 0 15px var(--cinema-glow)}
+.card,.home-next-card,.monthly-table-launch,.quick-access,.tasbih-shell,.surah-item,.adhkar-item,.annual-event{
+ border-color:var(--cinema-edge)!important;
+ box-shadow:0 14px 32px #0002, inset 0 1px #ffffff12, inset 0 -1px #0002;
+}
+.card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 86%,#fff 4%),var(--panel))!important;
+ border-radius:var(--cinema-radius)!important;
+ transform:translateZ(0);
+ transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:before,.home-next-card:before,.monthly-table-launch:before,.quick-access:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(130deg,#ffffff12 0%,transparent 28%,transparent 72%,#ffffff06 100%);
+}
+.card h3{position:relative;text-shadow:0 2px 12px #0003}
+.hero{
+ border:1px solid color-mix(in srgb,var(--gold) 48%,transparent)!important;
+ background:
+  radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 55%),
+  linear-gradient(145deg,color-mix(in srgb,var(--panel2) 92%,#fff 5%),var(--panel) 72%)!important;
+ box-shadow:0 28px 65px #0005,inset 0 1px #ffffff35,inset 0 -18px 36px #0002!important;
+ transform:translateZ(18px);
+}
+.hero:after{
+ content:"";position:absolute;inset:8px;border:1px solid #ffffff12;border-radius:19px;pointer-events:none;
+}
+.next,.ref-clock{font-variant-numeric:tabular-nums;text-shadow:0 0 24px var(--cinema-glow),0 4px 16px #0006}
+.prayer{
+ background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 90%,#fff 4%),var(--panel))!important;
+ border:1px solid color-mix(in srgb,var(--gold) 16%,transparent)!important;
+ box-shadow:0 9px 20px #0002,inset 0 1px #ffffff12,inset 0 -5px 12px #0002;
+ transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.prayer.active{box-shadow:0 12px 28px #0003,0 0 24px var(--cinema-glow),inset 0 1px #ffffff24!important}
+.monthly-table-launch{
+ position:relative;overflow:hidden;border-radius:19px!important;
+ background:linear-gradient(110deg,color-mix(in srgb,var(--panel2) 90%,#fff 5%),var(--panel))!important;
+ box-shadow:0 16px 32px #0003,inset 0 1px #ffffff22!important;
+}
+.quick-access{position:relative;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 65%,transparent),color-mix(in srgb,var(--panel) 92%,transparent))!important;backdrop-filter:blur(18px)}
+.quick-access-item{
+ background:linear-gradient(145deg,#ffffff12,#ffffff04)!important;
+ border-color:color-mix(in srgb,var(--gold) 20%,transparent)!important;
+ box-shadow:0 8px 18px #0002,inset 0 1px #ffffff18;
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.quick-symbol{box-shadow:inset 0 1px #ffffff2a,0 5px 12px #0002}
+.surah-list{gap:10px}
+.surah-item{
+ position:relative;overflow:hidden;
+ background:linear-gradient(120deg,color-mix(in srgb,var(--panel2) 88%,#fff 4%),var(--panel))!important;
+ border-radius:17px!important;padding:14px!important;
+ box-shadow:0 10px 22px #0002,inset 0 1px #ffffff18!important;
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.surah-number{box-shadow:inset 0 1px #ffffff30,0 6px 12px #0003}
+.quran-reader{
+ background:radial-gradient(ellipse at 50% 0%,var(--cinema-glow),transparent 50%),linear-gradient(150deg,var(--panel2),var(--panel));
+ border:1px solid var(--cinema-edge);border-radius:24px;padding:17px;
+ box-shadow:var(--cinema-depth),inset 0 1px #ffffff18;
+}
+.ayah{
+ display:block;padding:15px 13px;margin:10px 0;border:1px solid #ffffff12;border-radius:15px;
+ background:linear-gradient(145deg,#ffffff0b,#ffffff03);
+ box-shadow:0 7px 16px #0002,inset 0 1px #ffffff12;
+ line-height:2.35;
+}
+.adhkar-item{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--panel2) 88%,#fff 4%),var(--panel))!important;
+ border-radius:19px!important;padding:17px!important;
+ box-shadow:0 13px 27px #0003,inset 0 1px #ffffff18!important;
+}
+.adhkar-item:after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+.ref-chip{border:1px solid var(--cinema-edge)!important;box-shadow:0 5px 13px #0002,inset 0 1px #ffffff14}
+.ref-chip.active{box-shadow:0 8px 20px var(--cinema-glow),inset 0 1px #ffffff28!important}
+.compass{
+ border:1px solid color-mix(in srgb,var(--gold) 60%,transparent)!important;
+ background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--panel2) 92%,#fff 12%),var(--panel) 68%,#0004 100%)!important;
+ box-shadow:0 0 0 8px #ffffff05,0 0 0 17px #ffffff03,0 24px 50px #0005,inset 0 0 30px #0005,0 0 42px var(--cinema-glow)!important;
+}
+.tasbih-shell{
+ background:radial-gradient(ellipse at 50% 28%,var(--cinema-glow),transparent 54%),linear-gradient(150deg,color-mix(in srgb,var(--panel2) 92%,#fff 5%),var(--panel))!important;
+ box-shadow:0 30px 70px #0005,inset 0 1px #ffffff28,inset 0 -18px 30px #0003!important;
+}
+.misbaha-halo{filter:drop-shadow(0 0 25px var(--cinema-glow))}
+.misbaha-ring{filter:drop-shadow(0 18px 25px #0006)!important}
+.misbaha-center{box-shadow:0 12px 25px #0005,inset 0 2px 5px #ffffff45,inset 0 -8px 15px #0004!important}
+.annual-table-wrap{border:1px solid var(--cinema-edge);box-shadow:0 14px 30px #0003}
+.annual-table{border-collapse:separate;border-spacing:0}
+.annual-table th{position:sticky;top:0;z-index:1;backdrop-filter:blur(14px)}
+.annual-table tr:nth-child(even){background:#ffffff06}
+.tabs{
+ background:color-mix(in srgb,var(--bg) 78%,transparent)!important;
+ border-top:1px solid color-mix(in srgb,var(--gold) 22%,transparent)!important;
+ box-shadow:0 -12px 35px #0004,inset 0 1px #ffffff12;
+ backdrop-filter:blur(24px) saturate(145%)!important;
+}
+.tab{border-radius:13px;transition:background .2s,color .2s,transform .2s}
+.tab.active{
+ background:linear-gradient(145deg,color-mix(in srgb,var(--gold) 20%,transparent),color-mix(in srgb,var(--gold) 6%,transparent))!important;
+ box-shadow:inset 0 1px #ffffff24,0 5px 16px #0002;
+ text-shadow:0 0 14px var(--cinema-glow);
+}
+.btn,.iconbtn,.field,select.field,input.field{
+ border-radius:14px;
+}
+.btn{
+ box-shadow:0 9px 18px #0003,inset 0 1px #ffffff65,inset 0 -3px 7px #0002;
+}
+.btn.secondary{
+ background:linear-gradient(145deg,#ffffff14,#ffffff06)!important;
+ box-shadow:0 8px 18px #0002,inset 0 1px #ffffff18!important;
+}
+.field,select.field,input.field{
+ background:linear-gradient(145deg,#ffffff0d,#ffffff04)!important;
+ border:1px solid color-mix(in srgb,var(--gold) 18%,transparent)!important;
+ box-shadow:inset 0 2px 7px #0002,0 4px 12px #0001;
+}
+@media(hover:hover) and (pointer:fine){
+ .card:hover,.surah-item:hover,.adhkar-item:hover,.quick-access-item:hover,.prayer:hover{
+  transform:translateY(-4px) rotateX(.5deg);
+  box-shadow:0 20px 38px #0004,inset 0 1px #ffffff20;
+  border-color:color-mix(in srgb,var(--gold) 45%,transparent)!important;
+ }
+ .btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+}
+@media(max-width:390px){
+ .hero{padding:20px 15px 17px}
+ .next{font-size:30px}
+ .card{padding:15px}
+ .surah-item{padding:11px!important}
+ .adhkar-item{padding:14px!important}
+ .misbaha-ring{max-width:82vw;max-height:82vw}
+}
+@media(prefers-reduced-motion:reduce){
+ .page.active{animation:none}
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+
+/* Ronahî v2.0 — Emerald Sanctuary visual system */
+:root{
+ --bg:#061713;--panel:#0b2822;--panel2:#123a30;--gold:#d8b765;--gold2:#f2d995;
+ --txt:#f4f8f3;--muted:#a7c1b6;--line:#c9f4df22;--green:#42d6a0;
+ --surface-glass:linear-gradient(145deg,#12382fdf,#081f1bdc);
+ --shadow-deep:0 24px 60px #0008, inset 0 1px #ffffff15;
+}
+html{background:#061713;scroll-behavior:smooth}
+body{
+ color:var(--txt);
+ background:radial-gradient(ellipse at 50% -18%,#1c5a45 0%,transparent 48%),radial-gradient(ellipse at 100% 55%,#0b493c55,transparent 38%),linear-gradient(155deg,#061713 0%,#0a211d 48%,#071713 100%);
+ background-attachment:fixed;
+}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.13;background-image:linear-gradient(30deg,transparent 48%,#d7b85b18 49%,#d7b85b18 50%,transparent 51%),linear-gradient(150deg,transparent 48%,#d7b85b12 49%,#d7b85b12 50%,transparent 51%);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+.app{position:relative;z-index:1;max-width:560px;padding-left:17px;padding-right:17px}
+.top{padding-top:calc(13px + env(safe-area-inset-top));padding-bottom:12px}
+.logo{width:48px;height:48px;border-radius:17px;color:#17251c;background:radial-gradient(circle at 30% 20%,#fff0bf,#d9b45e 60%,#8c642b);box-shadow:0 8px 25px #d8b76542,inset 0 1px #fff9}
+.brand h1{font-size:22px;letter-spacing:.6px}.brand small{color:#b4cdbf}
+.iconbtn,.top button{border:1px solid #d8b76555;background:linear-gradient(145deg,#ffffff16,#ffffff05);backdrop-filter:blur(16px);box-shadow:0 8px 20px #0003}
+.home-reference-head{gap:8px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:14px}
+.home-mark{width:43px;height:43px;border-radius:15px;color:var(--gold2);background:radial-gradient(circle,#d8b76524,#d8b76505);border:1px solid #d8b76566;box-shadow:0 0 24px #d8b76518;font-size:25px}
+.home-location,.home-language,.home-notify{border:1px solid #d8b7653b;background:linear-gradient(145deg,#173c32eF,#0b251feF);box-shadow:0 10px 24px #0003,inset 0 1px #ffffff14;backdrop-filter:blur(14px)}
+.home-location{border-radius:15px}.home-language{color:var(--txt);border-radius:13px;padding:8px 10px}.home-language small{color:#dce9df}.home-pin,.home-arrow{color:var(--gold2)}
+.home-notify{color:var(--gold2)}
+.home-date-line{color:#d8c27e}.home-date-line #hijriDate{color:#9eb9ad}
+.ref-clock{color:#f8f4e8;font-size:clamp(34px,9vw,45px);letter-spacing:2px;text-shadow:0 0 28px #65d9a044;font-weight:300}
+.home-next-card{position:relative;overflow:hidden;border:1px solid #d8b76558;border-radius:23px;padding:17px 16px 14px;background:radial-gradient(ellipse at 90% 0,#3a78572b,transparent 45%),linear-gradient(145deg,#173d33,#0b241f 78%);box-shadow:var(--shadow-deep)}
+.home-next-card:before{content:"۞";position:absolute;inset:auto auto -40px -14px;color:#e2c5770c;font-size:150px;pointer-events:none}
+.home-next-caption{position:relative;color:#e9f1e8;font-size:14px}.home-next-caption strong{color:var(--gold2);font-size:20px;text-shadow:0 0 16px #e8c36c25}
+.home-progress-track{height:7px;background:#ffffff18;border-radius:20px;margin:15px 0 11px;box-shadow:inset 0 1px 3px #0005}.home-progress-track span{background:linear-gradient(90deg,#38c89a,#c9d879,#f0ce70);box-shadow:0 0 15px #58d7ac77}
+.home-time-edges{color:#aac2b5}.home-time-edges #countdown{color:var(--gold2);font-weight:800}
+.home-prayer-heading{margin:22px 3px 11px}.home-prayer-heading h3{color:#f3f5eb;font-size:17px}.home-prayer-heading span{color:#9bb9aa}
+#home .prayer{min-height:62px;padding:12px 15px;border-radius:17px;background:linear-gradient(110deg,#12382e,#0b261f);border:1px solid #b5e7d31b;box-shadow:0 9px 22px #0002,inset 0 1px #ffffff09;transition:transform .25s,border-color .25s,box-shadow .25s}
+#home .prayer.active{background:linear-gradient(110deg,#1e5744,#103629);border-color:#d8b765a8;box-shadow:inset 4px 0 #e0c16d,0 0 25px #41c99a18,0 12px 24px #0003}
+#home .pname{color:#e3eee5}#home .ptime{color:var(--gold2);font-size:20px;text-shadow:0 0 14px #d8b76520}
+.monthly-table-launch,.quick-access-item,.home-more-settings{border:1px solid #b9e9d31c!important;background:linear-gradient(145deg,#12382feF,#0a241eF)!important;box-shadow:0 14px 32px #0003,inset 0 1px #ffffff12!important;border-radius:19px!important}
+.quick-access-heading h3{color:#f1f6ef}.quick-access-item{min-height:112px!important;transition:transform .25s,border-color .25s,box-shadow .25s}.quick-symbol{color:var(--gold2)!important;text-shadow:0 0 16px #d8b76544}
+.home-more-settings>summary{color:var(--gold2)!important}
+/* Shared page architecture */
+.page.active{animation:ronahiPageIn .38s cubic-bezier(.2,.75,.25,1)}
+@keyframes ronahiPageIn{from{opacity:0;transform:translateY(12px) scale(.992);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+.ref-head{padding:17px 5px 19px;position:relative}.ref-head small{color:var(--green);letter-spacing:1.4px;font-size:10px;font-weight:800}.ref-head h2{font-size:25px;color:#f6f3e8;margin:7px 0}.ref-head p{color:#a9c1b5}.ref-emblem{width:54px;height:54px;border-radius:18px;border:1px solid #d8b7656b;color:var(--gold2);background:radial-gradient(circle,#d8b76520,#d8b76505);box-shadow:0 0 25px #d8b76515;font-size:30px}
+.card,.ref-tools,.quran-reader,.adhkar-progress,.adhkar-item,.surah-item,.annual-event,.annual-table-wrap{background:var(--surface-glass)!important;border:1px solid var(--line)!important;border-radius:21px!important;box-shadow:0 16px 38px #0003,inset 0 1px #ffffff0c!important;backdrop-filter:blur(18px)}
+.card{padding:19px;margin-top:15px}.card h3{color:#f0f4e9}.muted,.hint{color:#a9c3b6}
+.field{background:#071e19!important;border:1px solid #b9e7d32c!important;color:#f3f7ef!important;border-radius:14px!important;box-shadow:inset 0 2px 7px #0003}.field:focus{outline:2px solid #58cda2!important;box-shadow:0 0 0 4px #58cda21b}
+.btn{background:linear-gradient(120deg,#e7ca7c,#b48a3f)!important;color:#17251d!important;border-radius:14px!important;box-shadow:0 9px 22px #d8b76526,inset 0 1px #fff8!important}.btn.secondary{background:linear-gradient(145deg,#ffffff16,#ffffff06)!important;color:#edf5ed!important;border:1px solid #c6ead52a!important;box-shadow:none!important}
+/* Quran: emerald reading room */
+#quran .ref-tools{padding:13px;background:linear-gradient(145deg,#123b31,#0a241e)!important}
+#quran .surah-item{min-height:70px;padding:13px 14px!important;background:linear-gradient(115deg,#12382f,#0b261f)!important;border-radius:17px!important;transform-style:preserve-3d;transition:transform .24s,border-color .24s,box-shadow .24s}
+#quran .surah-number{border-color:#d8b7657a;color:var(--gold2);background:#d8b7650c;box-shadow:0 0 15px #d8b76514}
+#quran .surah-copy b{color:#f3f5eb;font-size:15px}#quran .surah-count{color:#69d7ac}
+#quran .quran-reader{padding:18px;background:radial-gradient(ellipse at 50% 0,#1d594522,transparent 55%),linear-gradient(155deg,#0d3028,#071d19)!important;border-color:#d8b76535!important}
+#quran .quran-reader h2{font-size:27px;color:var(--gold2);padding:14px 0 19px;border-bottom:1px solid #d8b7652b;background:radial-gradient(ellipse,#d8b7650c,transparent 70%)}
+#quran .ayah-list{font-family:"Noto Naskh Arabic", "Amiri", Georgia,serif;font-size:25px;line-height:2.35;color:#f1ead7;text-align:justify}
+#quran .ayah-num{border-color:#d8b76577;color:var(--gold2);background:#d8b7650c}
+/* Adhkar: individual luminous dhikr tiles */
+#adhkarModes{gap:8px;margin:0 0 13px}
+#adhkarModes .ref-chip{border:1px solid #b9e7d329;background:#103329;color:#b8d1c4;border-radius:22px;padding:9px 14px}
+#adhkarModes .ref-chip.active{background:linear-gradient(120deg,#e4c875,#b38b42);color:#17251d;border-color:transparent;box-shadow:0 6px 18px #d8b76525}
+.adhkar-progress{padding:15px!important}.adhkar-progress .progress{height:7px;background:#ffffff17}.adhkar-progress .progress span{background:linear-gradient(90deg,#39c994,#d9bd67);box-shadow:0 0 12px #39c99455}
+.adhkar-item{padding:18px!important;background:linear-gradient(145deg,#12372e,#0a241e)!important;position:relative;overflow:hidden}
+.adhkar-item:before{content:"۞";position:absolute;left:-12px;top:-25px;font-size:90px;color:#d8b7650c;pointer-events:none}
+.adhkar-item p{position:relative;color:#f3edda;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:22px;line-height:2.1}
+.adhkar-count{background:#d8b76516;border-color:#d8b76565;color:var(--gold2);font-weight:800}
+/* Qibla: layered compass dial */
+#qibla .card{background:radial-gradient(ellipse at 50% 35%,#1c5845 0%,#0d3028 42%,#081f1b 78%)!important;border-color:#d8b76545!important;overflow:hidden;position:relative}
+#qibla .card:before{content:"۞";position:absolute;left:50%;top:105px;transform:translateX(-50%);font-size:280px;color:#d8b76508;pointer-events:none}
+#qibla .compass{width:min(76vw,280px)!important;height:min(76vw,280px)!important;border:8px double #d8b7659c!important;background:radial-gradient(circle at 35% 25%,#28745a,#123e32 48%,#071d19 76%)!important;box-shadow:0 0 0 10px #d8b7650b,0 0 55px #43d4a022,inset 0 0 35px #0008!important}
+#qibla .compass:before{content:"";position:absolute;inset:13px;border:1px dashed #d8b76565;border-radius:50%}
+#qibla #qiblaNeedle{color:#f0d68e!important;filter:drop-shadow(0 0 12px #e7c56b77)!important;font-size:82px!important}
+#qibla #qiblaDegree{color:var(--gold2)}#qibla #compassStatus{background:#ffffff08;border:1px solid #ffffff12;border-radius:13px;padding:10px}
+/* Tasbih: OLED emerald session */
+#tasbih .tasbih-shell{background:radial-gradient(ellipse at 50% 5%,#1c5a452e,transparent 48%),linear-gradient(155deg,#0d3028,#061b17)!important;border:1px solid #55d8a34a!important;border-radius:27px!important;box-shadow:0 24px 60px #0006,inset 0 1px #ffffff17!important}
+#tasbih .tasbih-kicker{color:#55d6a0;letter-spacing:2px}#tasbih .tasbih-heading h2{color:#f4f6e9}#tasbih .tasbih-mark{color:var(--gold2)}
+#tasbih .misbaha-halo{background:radial-gradient(circle,#32d39b24,transparent 68%)!important}
+#tasbih .misbaha-center{background:radial-gradient(circle at 32% 22%,#277b5e,#0b382b 62%,#06241c)!important;border:1px solid #5be0a7!important;box-shadow:0 0 0 9px #35d49a10,0 0 42px #2dd39b44,inset 0 4px 18px #ffffff20!important;color:#f3f8ed!important}
+#tasbih #tasCount{color:#f8f5e8!important;text-shadow:0 0 22px #5ce4ad55}
+#tasbih .misbaha-bead{background:radial-gradient(circle at 30% 25%,#d9fff0 0 8%,#53dba9 28%,#137454 72%,#063d2b)!important;border-color:#83f0c2!important;box-shadow:0 0 8px #35d49a66,inset 0 1px 2px #fff9!important}
+#tasbih .misbaha-bead.completed{background:radial-gradient(circle at 30% 25%,#fff8d8,#e2bd65 35%,#8a622c 80%)!important;border-color:#f1d38b!important;box-shadow:0 0 10px #d8b76577!important}
+#tasbih .tasbih-track span{background:linear-gradient(90deg,#29d69a,#9be6a4,#e5c36c)!important;box-shadow:0 0 14px #39d9a477!important}
+#tasbih .tasbih-toggle.active{border-color:#52d7a2;color:#7ce7b7;background:#39d49a18}
+/* Calendar and settings */
+#calendar .calendar-controls{background:linear-gradient(145deg,#12372e,#0a241e)!important}
+#calendar .calendar-year{color:var(--gold2)}
+#calendar .annual-table th{background:#174638;color:#f1d68e;border-bottom:1px solid #d8b76555}
+#calendar .annual-table td{color:#e4eee5;border-color:#ffffff13}
+#calendar .annual-table tbody tr:nth-child(even){background:#ffffff07}
+#calendar .annual-table tbody tr.event-day{background:#d8b76517}
+#settings .card{background:linear-gradient(145deg,#12372e,#0a241e)!important}
+#settings h3{color:#f2eddb}
+#settings label{color:#b7cdbf}
+#settings .field{background:#071e19!important}
+/* Floating bottom dock */
+.tabs{background:linear-gradient(180deg,#0a211df0,#061713fa)!important;border-top:1px solid #bcebd21d!important;box-shadow:0 -14px 38px #0006!important;backdrop-filter:blur(24px) saturate(150%)!important;padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+.tabrow{max-width:560px;gap:4px!important}
+.tab{min-height:58px;border-radius:15px!important;color:#83a99a!important;font-size:10px!important;transition:all .25s!important}
+.tab .ico{color:#64c8a0!important;font-size:21px!important;text-shadow:0 0 12px #4ed49c22}
+.tab.active{background:linear-gradient(145deg,#1c594522,#d8b7650a)!important;color:#f0d58d!important;box-shadow:inset 0 0 0 1px #d8b76535,0 5px 18px #0003!important}
+.tab.active .ico{color:#f0d58d!important;text-shadow:0 0 15px #e5c56b55}
+.toast{background:#123d31;border:1px solid #d8b76555;color:#f5f4e8;backdrop-filter:blur(18px)}
+/* Theme variants retain their own complete palettes */
+body[data-theme="midnight"]{--bg:#071521;--panel:#10283a;--panel2:#17394b;--gold:#d9b968;--gold2:#f2d995;--txt:#f5f7f3;--muted:#a9bdc2;--line:#d8e8ee20;background:radial-gradient(ellipse at 50% -18%,#244c60 0%,transparent 50%),linear-gradient(155deg,#071521,#0b2631 55%,#071722)}
+body[data-theme="emerald"]{--bg:#061713;--panel:#0b2822;--panel2:#123a30;--gold:#d8b765;--gold2:#f2d995;--txt:#f4f8f3;--muted:#a7c1b6;--line:#c9f4df22;background:radial-gradient(ellipse at 50% -18%,#1c5a45 0%,transparent 48%),linear-gradient(155deg,#061713,#0a211d 48%,#071713)}
+body[data-theme="purple"]{--bg:#100b20;--panel:#211735;--panel2:#392650;--gold:#c4a4f1;--gold2:#e6d6ff;--txt:#faf6ff;--muted:#c2b6d6;--line:#eadcff24;background:radial-gradient(ellipse at 50% -18%,#604b86,transparent 50%),linear-gradient(155deg,#100b20,#241b3c 55%,#100b20)}
+body[data-theme="rose"]{--bg:#1e101b;--panel:#351b2b;--panel2:#4d2940;--gold:#e7a4bf;--gold2:#ffd6e5;--txt:#fff7fa;--muted:#d0b0bd;--line:#ffe3ed25;background:radial-gradient(ellipse at 50% -18%,#75445f,transparent 50%),linear-gradient(155deg,#1e101b,#382033 55%,#1e101b)}
+body[data-theme="ocean"]{--bg:#061827;--panel:#0b2a40;--panel2:#12445d;--gold:#75d1e9;--gold2:#c1f2ff;--txt:#f1fbff;--muted:#aac8d7;--line:#d5f5ff25;background:radial-gradient(ellipse at 50% -18%,#286e8d,transparent 50%),linear-gradient(155deg,#061827,#0b3449 55%,#061827)}
+body[data-theme="desert"]{--bg:#21180f;--panel:#382a1c;--panel2:#51402d;--gold:#d5a967;--gold2:#f4d9a8;--txt:#fff8ed;--muted:#d2bea1;--line:#fff0d425;background:radial-gradient(ellipse at 50% -18%,#8a6944,transparent 50%),linear-gradient(155deg,#21180f,#493722 55%,#21180f)}
+body[data-theme="light"]{--bg:#edf4f1;--panel:#fff;--panel2:#e0eee8;--gold:#9a742b;--gold2:#79591c;--txt:#18372e;--muted:#627d72;--line:#244c3a25;background:radial-gradient(ellipse at 50% -18%,#d4e9df,transparent 55%),linear-gradient(155deg,#edf4f1,#e2eee8 60%,#f8faf7);color:#18372e}
+body[data-theme="light"]:before{opacity:.07}
+body[data-theme="light"] .ref-head h2,body[data-theme="light"] .card h3,body[data-theme="light"] .home-prayer-heading h3{color:#18372e}
+body[data-theme="light"] .home-next-card,body[data-theme="light"] #home .prayer,body[data-theme="light"] .card,body[data-theme="light"] .ref-tools,body[data-theme="light"] .quran-reader,body[data-theme="light"] .adhkar-item,body[data-theme="light"] .surah-item,body[data-theme="light"] #settings .card{background:linear-gradient(145deg,#fff,#eaf3ee)!important;border-color:#c6dcd0!important;box-shadow:0 12px 30px #234c3815,inset 0 1px #fff!important}
+body[data-theme="light"] .home-next-caption,body[data-theme="light"] #home .pname,body[data-theme="light"] #quran .surah-copy b,body[data-theme="light"] #adhkar .adhkar-item p{color:#1a3b30}
+body[data-theme="light"] .home-date-line,body[data-theme="light"] .ref-clock{color:#254b3d}
+body[data-theme="light"] .tabs{background:#f5faf7f2!important;border-color:#c7ded2!important}
+body[data-theme="light"] .tab{color:#648477!important}body[data-theme="light"] .tab .ico{color:#398e70!important}body[data-theme="light"] .tab.active{background:#dcefe5!important;color:#1b6549!important}
+body[data-theme="light"] .field{background:#fff!important;color:#18372e!important;border-color:#bfd5c8!important}
+body[data-theme="light"] #qibla .card{background:radial-gradient(circle,#f8fffb,#dcefe5)!important}
+body[data-theme="light"] #qibla #qiblaDegree,body[data-theme="light"] #qibla #qiblaNeedle{color:#286b50!important}
+body[data-theme="light"] #tasbih .tasbih-shell{background:linear-gradient(145deg,#fff,#e4f2ea)!important;border-color:#b7d9c8!important}
+body[data-theme="light"] #tasbih .tasbih-heading h2,body[data-theme="light"] #tasbih .tasbih-note{color:#18372e}
+body[data-theme="light"] #tasbih .misbaha-center{color:#fff!important}
+@media(hover:hover) and (pointer:fine){
+ #home .prayer:hover,.quick-access-item:hover,.monthly-table-launch:hover,.surah-item:hover,.adhkar-item:hover,.card:hover{transform:translateY(-4px) perspective(900px) rotateX(1deg);border-color:#d8b76565!important;box-shadow:0 22px 42px #0005,inset 0 1px #ffffff1b!important}
+}
+@media(max-width:420px){.home-reference-head{gap:6px}.home-location{min-width:132px;padding:7px 8px}.home-language{padding:7px 8px}.home-mark{width:36px;height:36px}.ref-head h2{font-size:22px}.tab{font-size:9px!important}.tab .ico{font-size:19px!important}#quran .ayah-list{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none!important}*,*:before,*:after{transition-duration:.01ms!important}}
+
+
+
+/* RONAHI 2.1 — structural interface redesign */
+:root{--bg:#041511;--panel:#0b2923;--panel2:#123b32;--gold:#d9b86b;--gold2:#f0d99c;--txt:#f4f5e9;--muted:#a8c2b7;--line:#d7c18a30;--green:#45d6a0}
+body{background:radial-gradient(ellipse at 50% -12%,#1d5948 0,#09271f 38%,#020b09 100%)!important;color:var(--txt);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:112px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.17;background-image:radial-gradient(#d7c18a 0.7px,transparent .7px);background-size:29px 29px;mask-image:linear-gradient(#000,transparent 75%)}
+.app{max-width:560px;padding:calc(env(safe-area-inset-top) + 10px) 18px 34px}
+.top{padding:14px 3px 18px}.logo{width:49px;height:49px;border-radius:17px;background:linear-gradient(145deg,#f4dfa9,#a77a36);box-shadow:0 0 0 5px #d9b86b12,0 12px 30px #0008}.brand h1{font-size:21px;letter-spacing:.5px}.brand small{letter-spacing:.3px}
+.location{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line);border-radius:30px;background:#ffffff08;margin:0 0 15px}
+.page{animation:pageRise .42s cubic-bezier(.2,.75,.25,1)}@keyframes pageRise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.page.active{display:block}.page> .card,.page> .tasbih-shell,.page> .ref-tools,.page> .surah-list,.page> .adhkar-list,.page> .annual-table-wrap{margin-top:15px}
+.home-reference-head{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:'mark lang theme' 'city city notify';gap:9px;align-items:center;margin:2px 0 20px}.home-mark{grid-area:mark;width:56px;height:56px;border-radius:19px;display:grid;place-items:center;font-size:33px;color:var(--gold2);background:radial-gradient(circle at 35% 25%,#386c59,#0b2a23 70%);border:1px solid var(--line);box-shadow:inset 0 1px #ffffff25,0 12px 28px #0006}.home-language{min-height:42px;background:linear-gradient(145deg,#153e33,#09251f);border:1px solid var(--line);border-radius:15px;padding:8px 11px;box-shadow:0 7px 18px #0004}.home-theme-language{grid-area:theme}.home-location{grid-area:city;justify-self:stretch;min-height:51px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(110deg,#123b30,#09231e);box-shadow:0 8px 20px #0004}.home-notify{grid-area:notify;width:51px;height:51px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#1a493a,#0a241e);color:var(--gold2)}
+.home-date-line{display:flex;justify-content:space-between;gap:10px;color:#b7c9bf;font-size:11px;margin:0 3px 3px}.ref-clock{font-size:clamp(42px,11vw,58px);font-weight:300;letter-spacing:1px;color:#f1d99c;text-shadow:0 0 28px #e7c76a35;padding:5px 0 17px}.ref-clock:after{width:70px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:8px auto 0}
+.home-next-card{position:relative;overflow:hidden;border:1px solid #e4cb824c;border-radius:26px;padding:20px 19px;background:radial-gradient(ellipse at 90% 0,#28634b 0,transparent 50%),linear-gradient(135deg,#143c31,#071b17 78%);box-shadow:0 20px 42px #0007,inset 0 1px #ffffff20}.home-next-card:after{content:'☾';position:absolute;left:12px;bottom:-37px;font-size:116px;color:#e5c7790d;pointer-events:none}.home-next-caption{position:relative;z-index:1}.home-next-caption strong{font-size:26px;color:var(--gold2)}.home-progress-track{height:7px;border-radius:20px;background:#ffffff17;margin:18px 0 10px}.home-progress-track span{background:linear-gradient(90deg,#22b98b,#f0d27c);box-shadow:0 0 15px #50d8a5aa;border-radius:20px}.home-time-edges{font-size:11px;color:#c3d0c6}.home-time-edges span:nth-child(2){color:var(--gold2);font-weight:800}
+.home-prayer-heading{margin:27px 4px 12px}.home-prayer-heading h3{font-size:18px}.prayers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.prayer{min-height:112px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:15px;border:1px solid #d9c98a28;border-radius:20px;background:linear-gradient(145deg,#12392f,#0a211c 85%);box-shadow:0 12px 23px #0004,inset 0 1px #ffffff12;transition:transform .2s,border-color .2s}.prayer.active{background:radial-gradient(circle at 100% 0,#356a4b,#12392f 62%,#0b211b);border-color:#e2c36b;box-shadow:0 0 0 1px #e2c36b22,0 12px 26px #0006}.prayer .pname{font-size:13px;color:#d5e4d9}.prayer .ptime{font-size:22px;color:var(--gold2);font-weight:800}.prayer .picon{font-size:18px}
+.tabs{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:max(9px,env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));padding:9px 7px calc(9px + env(safe-area-inset-bottom));border:1px solid #d9c98a38;border-radius:23px;background:linear-gradient(145deg,#12352dF2,#061812F5);backdrop-filter:blur(24px);box-shadow:0 15px 45px #0009,inset 0 1px #ffffff20}.tabrow{max-width:none;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.tab{font-size:10px;padding:8px 2px;color:#9bb7a9;border-radius:14px}.tab .ico{font-size:19px}.tab.active{color:#f5dfa2;background:linear-gradient(145deg,#285b45,#12372d);box-shadow:inset 0 1px #ffffff24,0 5px 13px #0005}
+.section-stage{position:relative;overflow:hidden;min-height:176px;margin:7px 0 20px;padding:23px 22px;border-radius:27px;border:1px solid #d9c17b44;background:radial-gradient(ellipse at 95% 0,#286448 0,transparent 43%),linear-gradient(130deg,#123d31,#061a16 80%);box-shadow:0 18px 35px #0006,inset 0 1px #ffffff20;display:flex;align-items:center;justify-content:space-between;gap:10px}.section-stage:before{content:"";position:absolute;inset:9px;border:1px solid #d9c17b17;border-radius:20px;pointer-events:none}.stage-copy{position:relative;z-index:2;max-width:75%}.stage-kicker{font-size:10px;letter-spacing:2px;color:#d8bd76;font-weight:800}.stage-copy h2,.qibla-stage h2{font-size:24px;line-height:1.5;margin:8px 0 3px;color:#f3e4bc}.stage-copy p,.qibla-stage p{font-size:12px;line-height:1.8;color:#afc8b9;margin:0}.stage-orbit{width:116px;height:116px;flex:0 0 116px;display:grid;place-items:center;border-radius:50%;font-size:65px;color:#e4c779;border:1px solid #e4c77980;background:radial-gradient(circle,#2d6249,#0b2922 68%);box-shadow:0 0 0 9px #d9c17b0b,0 0 35px #c7a95626,inset 0 0 25px #e6c9781c}.stage-book{width:115px;height:132px;flex:0 0 115px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transform:rotate(-5deg);border:1px solid #e4c779;border-radius:8px 19px 19px 8px;background:linear-gradient(120deg,#d4b66e,#684b26 8%,#0b3027 13%,#124b3a);box-shadow:8px 12px 22px #0008,inset 0 0 0 4px #e4c77918;color:#f2d58c}.stage-book span{font-size:27px}.stage-book strong{font-size:13px}.stage-book small{font-size:8px}.stage-lantern{font-size:75px;color:#e2c578;text-shadow:0 0 32px #e2c57870}.stage-stat{display:flex;align-items:center;gap:7px;margin-top:13px;color:#a9c5b6;font-size:10px}.stage-stat b{font-size:16px;color:#f0d58e}.stage-stat i{height:18px;border-left:1px solid #e3c77b55;margin:0 6px}.adhkar-stage{background:radial-gradient(ellipse at 90% 0,#276b4c,transparent 48%),linear-gradient(130deg,#123b2d,#071914)}.calendar-stage{min-height:145px}.calendar-crescent{font-size:88px;color:#e7ca7a;text-shadow:0 0 30px #e7ca7a66}.settings-stage{min-height:150px}.settings-gear{font-size:73px;color:#e3c77b;text-shadow:0 0 30px #d5b35d55}
+.ref-head{padding:8px 4px 14px}.ref-head h2{font-size:22px;color:#f2e2b8}.ref-head p{font-size:12px}.ref-emblem{width:54px;height:54px;border-radius:18px;background:radial-gradient(circle,#315e45,#0d2b22);box-shadow:0 0 0 5px #e1c4770b,0 9px 20px #0005;font-size:31px}.ref-tools{padding:14px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#12372d,#0a211b);box-shadow:0 12px 24px #0004}.field{background:#071d18!important;border:1px solid #d7c18a35!important;border-radius:13px!important;color:#f7f2e3!important;padding:13px 14px!important}.field::placeholder{color:#8fa99b}.ref-chip{background:#12392e;border-color:#d9c17b38;color:#bdd0c1;padding:9px 15px}.ref-chip.active{background:linear-gradient(120deg,#e7d08b,#ad8c49);color:#14231a}
+.surah-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.surah-item{min-height:90px;position:relative;overflow:hidden;display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;column-gap:10px;align-content:center;padding:14px;border:1px solid #d8c17b30;border-radius:17px;background:linear-gradient(145deg,#153d31,#0a211c);box-shadow:0 9px 18px #0004,inset 0 1px #ffffff12}.surah-item:after{content:'۞';position:absolute;left:-8px;bottom:-22px;font-size:65px;color:#d9bd7010}.surah-number{grid-row:1/3;width:34px;height:34px;align-self:center;border:1px solid #d7bd74;border-radius:11px;color:#f0d38c;transform:none}.surah-number span{transform:none}.surah-copy b{font-size:15px;color:#f3e5c4}.surah-copy small{font-size:10px}.surah-count{grid-column:2;font-size:10px;text-align:right;margin-top:5px;color:#77d5ad}.quran-reader{background:radial-gradient(ellipse at 50% 0,#1d4b3a,#09221c 70%);border:1px solid #d9c17b55;border-radius:23px;padding:18px;box-shadow:0 16px 32px #0006}.ayah-list{line-height:2.3}
+.adhkar-progress{padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,#12382d,#0a211b);box-shadow:0 10px 22px #0004}.adhkar-list{display:grid;gap:12px}.adhkar-item{position:relative;padding:20px 17px;border-radius:20px;border:1px solid #d8c17b38;background:radial-gradient(ellipse at 100% 0,#1b4935,transparent 55%),linear-gradient(145deg,#12372c,#081d18);box-shadow:0 12px 25px #0005,inset 0 1px #ffffff12}.adhkar-item:before{content:'۞';display:grid;place-items:center;width:31px;height:31px;margin:0 auto 9px;border:1px solid #d8c17b55;border-radius:10px;color:#e7ca83}.adhkar-item p{font-size:21px;line-height:2.1;color:#f4e7c7}.adhkar-count{background:linear-gradient(120deg,#e7d08b,#a88948);color:#13251b;border:0;font-weight:800;padding:9px 17px}
+.tasbih-intro{position:relative;overflow:hidden;padding:22px;border-radius:24px;margin:8px 0 15px;background:radial-gradient(circle at 90% 0,#1a6048,transparent 48%),linear-gradient(140deg,#0e3328,#061713);border:1px solid #d8c17b38}.tasbih-intro h2{margin:8px 0 2px;font-size:22px;color:#f0dfb5}.tasbih-intro p{margin:0;color:#a9c5b5;font-size:12px}.tasbih-intro-mark{position:absolute;left:17px;top:0;font-size:92px;color:#d9bd7014}.tasbih-shell{padding:20px 17px!important;border-radius:28px!important;background:radial-gradient(ellipse at 50% 0,#1a4b38,#09221b 65%,#061510)!important;border:1px solid #d9c17b55!important;box-shadow:0 22px 42px #0008,inset 0 1px #ffffff20!important}.tasbih-heading h2{color:#f1dca8}.misbaha-ring{filter:drop-shadow(0 0 22px #2fdba36a)}.misbaha-center{background:radial-gradient(circle at 35% 25%,#255b45,#071b15 70%)!important;border:1px solid #d9c17b!important;box-shadow:inset 0 0 30px #36c99124,0 0 0 8px #38c9900d,0 18px 30px #0009!important}.misbaha-center strong{color:#f1d48a!important;font-size:50px}.misbaha-halo{border-color:#2ed69a55!important;box-shadow:0 0 35px #2ed69a30}
+.qibla-stage{position:relative;overflow:hidden;text-align:center;margin:8px 0 15px;padding:24px 18px 17px;border-radius:24px;border:1px solid #d9c17b45;background:radial-gradient(circle at 50% 120%,#1b674b,transparent 60%),linear-gradient(145deg,#12382e,#071a16);box-shadow:0 15px 32px #0006}.qibla-stage h2{font-size:23px;margin:7px 0}.qibla-ornament{position:absolute;right:12px;top:4px;font-size:64px;color:#d9bd7012}.qibla-card{padding:22px!important;border-radius:25px!important;background:linear-gradient(145deg,#123a30,#081d18)!important;border:1px solid #d9c17b40!important;box-shadow:0 18px 35px #0006!important}.qibla-card .compass{width:min(78vw,290px)!important;height:min(78vw,290px)!important;border:1px solid #e2c77b!important;background:radial-gradient(circle,#1c543d 0,#0b2c22 58%,#061610 72%)!important;box-shadow:0 0 0 10px #d9bd700c,0 0 0 22px #d9bd7007,0 0 45px #39d49b2c,inset 0 0 35px #d9bd7022!important}.qibla-card .compass:before,.qibla-card .compass:after{content:'';position:absolute;inset:13px;border:1px dashed #d9bd7066;border-radius:50%}.qibla-card .compass:after{inset:30px;border-style:solid;border-color:#d9bd7033}.qibla-card #qiblaNeedle{color:#f1d58b!important;text-shadow:0 0 20px #e5c87888}
+.calendar-controls,.page#calendar>.card{border-radius:21px!important;background:linear-gradient(145deg,#12372d,#092019)!important;border:1px solid #d9c17b38!important;box-shadow:0 12px 26px #0005!important}.annual-table-wrap{border-radius:18px;overflow:auto;border:1px solid #d9c17b38}.annual-table{background:#0b241d}.annual-table th{background:#174232;color:#f0d58e}.annual-table td{border-color:#ffffff12}
+.settings-card,.page#settings>.card{padding:20px!important;border-radius:21px!important;background:linear-gradient(145deg,#12372d,#092019)!important;border:1px solid #d9c17b35!important;box-shadow:0 12px 25px #0005!important}.page#settings label{display:block;margin:13px 0 6px;color:#d7c89f;font-size:12px}.page#settings .btn{margin-top:12px}
+.btn{background:linear-gradient(120deg,#f0d998,#b88e49)!important;color:#14251c!important;border-radius:14px!important;box-shadow:0 7px 18px #0004;font-weight:800}.btn.secondary{background:#ffffff0b!important;color:#f2e5c5!important;border:1px solid #d9c17b45!important}.hint{color:#9eb8aa}
+@media(max-width:390px){.app{padding-left:13px;padding-right:13px}.home-reference-head{grid-template-columns:1fr auto auto}.stage-copy{max-width:72%}.stage-orbit{width:88px;height:88px;flex-basis:88px;font-size:49px}.stage-book{width:94px;height:115px;flex-basis:94px}.surah-list{grid-template-columns:1fr}.prayer{min-height:100px}.tab{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.page{animation:none!important;scroll-behavior:auto!important}}
+
+
+/* Ronahî v2.2 — responsive alignment and home dashboard polish */
+.app{width:min(1080px,calc(100% - 48px));max-width:1080px;margin-inline:auto;padding-inline:0}
+.home-reference-head{display:grid;grid-template-columns:58px auto auto minmax(20px,1fr) minmax(190px,250px) 52px;grid-template-areas:"mark lang theme spacer city notify";align-items:center;gap:12px;margin:0 0 25px;padding:10px 0 16px}
+.home-mark{grid-area:mark}.home-language{grid-area:lang;white-space:nowrap}.home-theme-language{grid-area:theme}.home-location{grid-area:city;min-width:0;width:100%;justify-content:center}.home-notify{grid-area:notify}
+.home-date-line{font-size:12px;margin:0 2px 0}.ref-clock{font-size:clamp(48px,6vw,70px);padding:0 0 22px;line-height:1.2}
+.home-next-card{max-width:none;padding:22px 25px;margin-bottom:28px}.home-next-caption strong{font-size:30px}.home-progress-track{height:8px;margin:20px 0 12px}
+.home-prayer-heading{margin:0 4px 14px}.home-prayer-heading h3{font-size:20px}
+#home .prayers{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#home .prayer{min-height:82px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:18px}
+#home .prayer-main{display:flex;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:9px}
+#home .prayer-left{display:flex;align-items:center;gap:8px;min-width:0}
+#home .pname{font-size:16px;white-space:nowrap}#home .ptime{font-size:19px;white-space:nowrap}#home .picon{font-size:19px}
+#home .adhan-toggle{flex:0 0 39px;width:39px;height:39px;border-radius:13px;background:#ffffff0a;border:1px solid #d9c17b2b;color:#f1d58e}
+#home .prayer.wide{grid-column:auto}
+#sourceNote{margin:12px auto 0;max-width:760px}
+.monthly-table-launch,.quick-access,.home-more-settings{margin-top:20px}
+.tabs{width:min(1080px,calc(100% - 32px));max-width:1080px;left:50%;bottom:max(12px,env(safe-area-inset-bottom));border-radius:22px}
+.tabrow{max-width:none;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.tab{min-height:58px;font-size:11px}.tab .ico{font-size:21px}
+@media(min-width:1400px){.app{width:min(1180px,calc(100% - 80px));max-width:1180px}.tabs{width:min(1180px,calc(100% - 64px));max-width:1180px}}
+@media(max-width:760px){.app{width:calc(100% - 30px);max-width:560px;padding-inline:0}.home-reference-head{grid-template-columns:42px auto auto minmax(0,1fr);grid-template-areas:"mark lang theme notify" "city city city city";gap:8px;margin-bottom:18px}.home-mark{width:42px;height:42px}.home-language{min-height:40px;padding:7px 9px}.home-location{min-height:48px}.home-notify{width:42px;height:42px}.ref-clock{font-size:clamp(42px,10vw,58px);padding:5px 0 17px}.home-next-card{padding:18px;margin-bottom:23px}#home .prayers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#home .prayer{min-height:78px;padding:12px;border-radius:16px}#home .pname{font-size:14px}#home .ptime{font-size:17px}#home .adhan-toggle{width:34px;height:34px;flex-basis:34px}.tabs{width:calc(100% - 18px);bottom:max(6px,env(safe-area-inset-bottom));padding:7px 5px calc(7px + env(safe-area-inset-bottom))}.tab{min-height:51px;font-size:9px}.tab .ico{font-size:19px}}
+@media(max-width:390px){.app{width:calc(100% - 24px)}.home-reference-head{grid-template-columns:38px auto auto 38px}.home-mark{width:38px;height:38px}.home-language{padding:6px 7px}.home-language small{font-size:10px}#home .prayers{gap:8px}#home .prayer{min-height:72px;padding:9px}#home .pname{font-size:13px}#home .ptime{font-size:15px}#home .picon{font-size:16px}}
+
+
+
+/* Ronahî v2.3 — dedicated phone layout (desktop layout remains unchanged) */
+@media (max-width: 600px){
+  html,body{width:100%;overflow-x:hidden}
+  body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .app{width:100%;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 14px calc(105px + env(safe-area-inset-bottom))}
+  .top{padding:8px 1px 12px}
+  .brand{gap:8px}.logo{width:40px;height:40px;border-radius:13px;font-size:20px}
+  .brand h1{font-size:18px}.brand small{font-size:10px}
+  .top .iconbtn{width:40px;height:40px;padding:0}
+  .home-reference-head{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 40px;grid-template-areas:"mark lang theme notify" "city city city city";gap:7px;margin:0 0 16px;padding:3px 0 8px}
+  .home-mark,.home-notify{width:40px;height:40px;min-width:40px;border-radius:13px}
+  .home-language{height:40px;min-width:0;padding:6px 7px;display:flex;justify-content:center;gap:5px;border-radius:12px;font-size:12px}
+  .home-language small{font-size:10px;white-space:nowrap}.home-language span{font-size:14px}
+  .home-location{width:100%;min-height:44px;padding:6px 12px;border-radius:13px}
+  .home-date-line{font-size:10px;gap:8px;line-height:1.6;margin:0 2px 3px}
+  .ref-clock{font-size:clamp(39px,12vw,52px);letter-spacing:.5px;padding:4px 0 13px;line-height:1.15}
+  .home-next-card{padding:15px 14px 13px;border-radius:19px;margin:0 0 20px}
+  .home-next-caption{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .home-next-caption strong{font-size:23px;white-space:nowrap}
+  .home-progress-track{height:6px;margin:13px 0 9px}
+  .home-time-edges{font-size:10px;gap:5px}
+  .home-prayer-heading{margin:0 3px 10px;display:flex;align-items:center;justify-content:space-between}
+  .home-prayer-heading h3{font-size:17px}
+  #home .prayers{grid-template-columns:minmax(0,1fr);gap:8px}
+  #home .prayer{min-height:62px;height:auto;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:9px;padding:9px 11px;border-radius:15px}
+  #home .prayer-main{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #home .prayer-left{display:flex;align-items:center;gap:6px;min-width:0}
+  #home .pname{font-size:14px;white-space:nowrap}
+  #home .picon{font-size:16px;margin:0}
+  #home .ptime{font-size:17px;white-space:nowrap}
+  #home .adhan-toggle{width:36px;height:36px;flex:0 0 36px;border-radius:11px;font-size:16px}
+  #sourceNote{font-size:10px;line-height:1.6;padding:0 8px}
+  .monthly-table-launch{min-height:66px;padding:12px;border-radius:15px;margin-top:15px}
+  .quick-access{margin-top:15px;padding:13px;border-radius:17px}
+  .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .quick-access-item{min-height:78px;padding:10px;border-radius:13px}
+  .quick-access-item strong{font-size:12px}.quick-access-item small{font-size:10px}
+  .tabs{position:fixed;left:5px;right:5px;bottom:max(5px,env(safe-area-inset-bottom));transform:none;width:auto;max-width:none;border-radius:17px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));}
+  .tabrow{width:100%;max-width:none;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+  .tab{min-width:0;min-height:49px;padding:5px 0;font-size:9px!important;border-radius:11px;white-space:nowrap}
+  .tab .ico{font-size:18px!important;margin-bottom:1px}
+  .toast{max-width:calc(100% - 28px);width:max-content;bottom:calc(78px + env(safe-area-inset-bottom))}
+  .section-stage{min-height:135px;padding:17px 14px;border-radius:19px;margin:5px 0 14px}
+  .stage-copy{max-width:72%}.stage-copy h2,.qibla-stage h2{font-size:20px}.stage-copy p,.qibla-stage p{font-size:11px}
+  .stage-orbit{width:86px;height:86px;flex-basis:86px;font-size:47px}
+  .stage-book{width:82px;height:102px;flex-basis:82px}.stage-book span{font-size:22px}
+  .surah-list{grid-template-columns:minmax(0,1fr);gap:8px}
+  .surah-item{min-height:72px;padding:11px;border-radius:14px}
+  .adhkar-item{padding:16px 13px;border-radius:16px}.adhkar-item p{font-size:19px;line-height:1.9}
+  .tasbih-shell{padding:16px 10px!important;border-radius:21px!important}
+  .qibla-card{padding:14px!important}.qibla-card .compass{width:min(72vw,260px)!important;height:min(72vw,260px)!important}
+  .settingsgrid{grid-template-columns:minmax(0,1fr)}
+  .page>.card,.page>.ref-tools,.page>.tasbih-shell{padding:14px!important}
+  .annual-table-wrap{max-width:100%;overflow-x:auto}
+  input,select,textarea,button{max-width:100%}
+}
+@media (max-width:380px){
+  .app{padding-left:11px;padding-right:11px}
+  .home-reference-head{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 36px;gap:5px}
+  .home-mark,.home-notify{width:36px;height:36px;min-width:36px}
+  .home-language{padding:5px 4px;gap:3px}.home-language small{font-size:9px}
+  .ref-clock{font-size:39px}
+  #home .prayer{min-height:58px;padding:8px 9px}
+  #home .pname{font-size:13px}#home .ptime{font-size:16px}
+  .tab{font-size:8px!important}.tab .ico{font-size:17px!important}
+}
+@media (min-width:601px) and (max-width:760px){
+  .app{width:calc(100% - 36px);max-width:620px}
+  #home .prayers{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+/* Ronahî v2.4 — precise 375px phone header and navigation correction */
+@media (max-width: 600px){
+  .home-reference-head{
+    grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 36px !important;
+    grid-template-areas:"mark lang theme notify" "city city city city" !important;
+    align-items:center;
+    column-gap:7px;
+    row-gap:8px;
+  }
+  .home-location{
+    grid-area:city !important;
+    display:flex;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    justify-self:stretch !important;
+    box-sizing:border-box;
+    min-height:46px;
+    margin:0;
+  }
+  .home-location > span:nth-child(2){flex:1;text-align:center}
+  .home-mark,.home-notify{width:36px;height:36px;min-width:36px}
+  .home-language{min-width:0;max-width:100%;overflow:hidden}
+  .tabrow{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:2px}
+  .tab{min-width:0;padding-inline:1px;font-size:clamp(8px,2.35vw,10px)!important}
+  .tab .ico{font-size:18px!important}
+}
+
+/* Ronahî v2.5 — phone safe-area, readable type and bottom navigation clearance */
+@media (max-width:600px){
+  html,body{min-height:100%;overscroll-behavior-x:none}
+  body{padding-bottom:0!important}
+  .app{
+    padding-bottom:calc(156px + env(safe-area-inset-bottom))!important;
+    scroll-padding-bottom:calc(150px + env(safe-area-inset-bottom));
+  }
+  /* Keep every section clear of the floating navigation bar. */
+  .page{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .tabs{
+    left:8px!important;right:8px!important;
+    bottom:max(8px,env(safe-area-inset-bottom))!important;
+    width:auto!important;max-width:none!important;
+    padding:8px 6px calc(8px + env(safe-area-inset-bottom))!important;
+    min-height:68px;box-sizing:border-box;
+  }
+  .tabrow{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:3px!important}
+  .tab{
+    min-height:52px!important;padding:6px 2px!important;
+    font-size:10px!important;line-height:1.25!important;
+    white-space:normal!important;overflow-wrap:anywhere;
+  }
+  .tab .ico{font-size:19px!important;line-height:1.15;margin-bottom:3px!important}
+  .home-date-line{font-size:11px!important;line-height:1.7!important}
+  #sourceNote{font-size:11px!important}
+  .quick-access-item strong{font-size:13px!important}
+  .quick-access-item small{font-size:11px!important;line-height:1.45}
+  .monthly-table-launch{font-size:13px}
+  .home-prayer-heading h3{font-size:18px!important}
+  #home .pname{font-size:14px!important}
+  #home .ptime{font-size:17px!important}
+  .toast{bottom:calc(91px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:380px){
+  .app{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+  .tabs{left:5px!important;right:5px!important}
+  .tab{font-size:9px!important}
+  .tab .ico{font-size:18px!important}
+}
+@media(min-width:601px){
+  .app{padding-bottom:150px}
+}
+
+
+/* Live countdown digits: stable width and clear second-by-second updates */
+#nextPrayer,.home-time-edges #countdown{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;white-space:nowrap}
+#nextPrayer{letter-spacing:.035em}
+/* Ronahi 2.7 — theme-aware readable text across every section */
+body[data-theme]:not([data-theme="light"]){
+  --ui-readable:#f7faf6;
+  --ui-readable-muted:#d2e0d7;
+  --ui-readable-accent:var(--gold2,#f2d995);
+  --ui-on-accent:#18271f;
+}
+body[data-theme="light"]{
+  --ui-readable:#17382e;
+  --ui-readable-muted:#405f53;
+  --ui-readable-accent:#76551b;
+  --ui-on-accent:#ffffff;
+}
+/* Main copy, headings, labels, metadata and data tables */
+body[data-theme] :is(h1,h2,h3,h4,h5,h6,p,label,legend,li,a,td,th,summary,figcaption,dt,dd,output,blockquote,cite,caption){
+  color:var(--ui-readable)!important;
+}
+body[data-theme] :is(small,.muted,.hint,.subtle,.description,.subtitle,.meta,.home-date-line #hijriDate,.home-time-edges,.ref-head p,.brand small){
+  color:var(--ui-readable-muted)!important;
+}
+/* Inline text and values: retain explicit icon/decorative accent classes below */
+body[data-theme] :is(span,strong,b,em,i,mark){color:var(--ui-readable)!important}
+body[data-theme] :is(.ico,.icon,.quick-symbol,.home-mark,.home-pin,.home-arrow,.ref-emblem,.tasbih-mark,.qibla-ornament,#qiblaNeedle,.surah-number,.ayah-num){color:var(--ui-readable-accent)!important}
+/* High-visibility values and countdowns */
+body[data-theme] :is(.ref-clock,.home-next-caption strong,.home-time-edges #countdown,#countdown,#nextPrayer,.ptime,.home-prayer-heading h3,.calendar-year){color:var(--ui-readable-accent)!important}
+/* Controls must remain readable regardless of theme */
+body[data-theme] :is(input,select,textarea,.field){color:var(--ui-readable)!important}
+body[data-theme] :is(input,select,textarea,.field)::placeholder{color:var(--ui-readable-muted)!important;opacity:1}
+body[data-theme] :is(button,.btn,.ref-chip,.tab){color:var(--ui-readable)!important}
+body[data-theme] :is(.btn:not(.secondary),.adhkar-count,.ref-chip.active){color:var(--ui-on-accent)!important}
+body[data-theme] .tab.active{color:var(--ui-readable-accent)!important}
+body[data-theme] .tab.active .ico{color:var(--ui-readable-accent)!important}
+/* Preserve white text on the intentionally dark Tasbih counter even in light mode */
+body[data-theme="light"] #tasbih .misbaha-center,
+body[data-theme="light"] #tasbih .misbaha-center :is(span,strong,b,small){color:#fff!important}
+/* Quran and adhkar Arabic copy use the same high-contrast foreground */
+body[data-theme] #quran .ayah-list,
+body[data-theme] #adhkar .adhkar-item p{color:var(--ui-readable)!important}
+/* Dialogs, theme picker and floating panels */
+body[data-theme] :is(.theme-picker-sheet,.theme-choice,.modal,.dialog,.toast,.popover){color:var(--ui-readable)!important}
+body[data-theme] :is(.theme-choice strong,.theme-choice small){color:var(--ui-readable)!important}
+
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="logo">☾</div><div><h1>Ronahî</h1><small id="tagline">رفيقك للصلاة والذكر</small></div></div><button class="iconbtn" id="refresh" aria-label="تحديث">↻</button></header>
@@ -587,6 +1175,17 @@ body[data-theme="light"] .monthly-launch-copy small{color:#55718a}
  <span class="monthly-launch-copy"><strong>جدول مواقيت الصلاة</strong><small>عرض مواقيت الصلاة لجميع أيام الشهر</small></span>
  <span class="monthly-launch-arrow">‹</span>
 </button>
+<section class="quick-access" aria-label="الوصول السريع">
+ <div class="quick-access-heading"><h3>الوصول السريع</h3><span>الأقسام الأكثر استخداماً</span></div>
+ <div class="quick-access-grid">
+  <button type="button" class="quick-access-item" data-shortcut="quran"><span class="quick-symbol">۞</span><strong>القرآن الكريم</strong><small>السور والقراءة</small></button>
+  <button type="button" class="quick-access-item" data-shortcut="adhkar"><span class="quick-symbol">☼</span><strong>الأذكار</strong><small>أذكار يومية</small></button>
+  <button type="button" class="quick-access-item" data-shortcut="qibla"><span class="quick-symbol">⌖</span><strong>اتجاه القبلة</strong><small>البوصلة والاتجاه</small></button>
+  <button type="button" class="quick-access-item" data-shortcut="tasbih"><span class="quick-symbol">◉</span><strong>المسبحة</strong><small>عداد التسبيح</small></button>
+  <button type="button" class="quick-access-item" data-shortcut="settings"><span class="quick-symbol">⚙</span><strong>الإعدادات</strong><small>اللغة والمظهر</small></button>
+ </div>
+</section>
+
 <details class="home-more-settings"><summary><span>إعدادات الأذان والأصوات</span><span>⌄</span></summary>
 <div class="card" id="adhanCard">
 <h3 style="margin-top:0">🕌 الأذان والصوت</h3>
@@ -697,7 +1296,7 @@ body[data-theme="light"] .monthly-launch-copy small{color:#55718a}
 
 
 <section id="qibla" class="page">
- <div class="card">
+ <div class="qibla-stage"><span class="stage-kicker">اتجاه القلب • QIBLA</span><h2>إلى بيت الله الحرام</h2><p>وجّه بوصلتك نحو الكعبة المشرفة</p><div class="qibla-ornament" aria-hidden="true">۞</div></div><div class="card qibla-card">
   <h3 id="qiblaTitle">🧭 اتجاه القبلة</h3>
   <p id="qiblaDesc" class="muted">اتجاه الكعبة المشرفة من موقعك المحدد</p>
   <div class="compass" style="width:230px;height:230px;margin:24px auto;border-radius:50%;display:grid;place-items:center;position:relative">
@@ -713,6 +1312,7 @@ body[data-theme="light"] .monthly-launch-copy small{color:#55718a}
  </div>
 </section>
 <section id="quran" class="page">
+ <div class="section-stage quran-stage"><div class="stage-orbit" aria-hidden="true">۞</div><div class="stage-copy"><span class="stage-kicker">نورٌ يتلى • RONAHÎ</span><h2>أنِر قلبك بالقرآن</h2><p>تصفّح السور، تابع قراءتك، واختر ما يطمئن قلبك.</p><div class="stage-stat"><b>١١٤</b><span>سورة كريمة</span><i></i><b>٣٠</b><span>جزءاً</span></div></div><div class="stage-book" aria-hidden="true"><span>﷽</span><strong>الْقُرْآنُ الْكَرِيمُ</strong><small>كِتَابُ اللَّهِ الْمُبِينُ</small></div></div>
  <div class="ref-head"><div><small>القرآن الكريم</small><h2>سور القرآن الكريم</h2><p>اقرأ السور ورتّب قراءتك بسهولة</p></div><span class="ref-emblem">۞</span></div>
  <div class="ref-tools"><input class="field" id="surahSearch" type="search" placeholder="ابحث عن سورة..." aria-label="ابحث عن سورة"><div class="ref-chip-row"><span class="ref-chip active">السور</span><span class="ref-chip">أجزاء القرآن</span></div></div>
  <div id="surahList" class="surah-list"><div class="loading">جارٍ تحميل قائمة سور القرآن الكريم...</div></div>
@@ -720,13 +1320,14 @@ body[data-theme="light"] .monthly-launch-copy small{color:#55718a}
  <p class="hint">يتطلب تحميل نص السور اتصالاً بالإنترنت. لا يتم تخزين نص القرآن محلياً في هذه النسخة.</p>
 </section>
 <section id="adhkar" class="page">
+ <div class="section-stage adhkar-stage"><div class="stage-orbit" aria-hidden="true">✺</div><div class="stage-copy"><span class="stage-kicker">سَكِينَة • RONAHÎ</span><h2>اذكر الله… تطمئن القلوب</h2><p>مساحة هادئة لأذكار الصباح والمساء وما بعد الصلاة.</p><div class="stage-stat"><b>ذكر</b><span>طمأنينة يومية</span></div></div><div class="stage-lantern" aria-hidden="true">☾</div></div>
  <div class="ref-head"><div><small>أذكار المسلم</small><h2>الأذكار اليومية</h2><p>أذكار الصباح والمساء والذكر بعد الصلاة</p></div><span class="ref-emblem">۞</span></div>
  <div class="ref-chip-row" id="adhkarModes"><button class="ref-chip active" data-kind="morning">أذكار الصباح</button><button class="ref-chip" data-kind="evening">أذكار المساء</button><button class="ref-chip" data-kind="prayer">بعد الصلاة</button></div>
  <div class="adhkar-progress"><span>تقدّم الأذكار</span><strong id="adhkarProgress">0 / 3</strong><div class="progress"><span id="adhkarProgressBar" style="width:0%"></span></div></div>
  <div id="adhkarList" class="adhkar-list"></div>
 </section>
 <section id="tasbih" class="page">
- <div class="tasbih-shell">
+ <div class="tasbih-intro"><span class="stage-kicker">DIGITAL MISBAHA • RONAHÎ</span><h2>لحظة ذكر… وأثر يبقى</h2><p>اجعل لسانك رطباً بذكر الله</p><div class="tasbih-intro-mark">۞</div></div><div class="tasbih-shell">
   <div class="tasbih-heading">
    <div><span class="tasbih-kicker">RONAHI • DHIKR</span><h2 id="tasbihTitle">📿 المسبحة الإلكترونية</h2><p>لحظات هادئة للذكر والطمأنينة</p></div>
    <span class="tasbih-mark">۞</span>
@@ -756,7 +1357,7 @@ body[data-theme="light"] .monthly-launch-copy small{color:#55718a}
  </div>
 </section>
 <section id="calendar" class="page">
- <div class="ref-head"><div><small>RONAHÎ • مواقيت الصلاة</small><h2>جدول مواقيت الصلاة</h2><p>المواقيت الشهرية حسب المدينة وطريقة الحساب المختارة</p></div><span class="ref-emblem">☾</span></div>
+ <div class="section-stage calendar-stage"><div class="stage-copy"><span class="stage-kicker">تقويم المسلم • HIJRI CALENDAR</span><h2>أيامك على نور</h2><p>تابع مواقيت الصلاة والأيام والمناسبات الإسلامية.</p></div><div class="calendar-crescent" aria-hidden="true">☾</div></div><div class="ref-head"><div><small>RONAHÎ • مواقيت الصلاة</small><h2>جدول مواقيت الصلاة</h2><p>المواقيت الشهرية حسب المدينة وطريقة الحساب المختارة</p></div><span class="ref-emblem">☾</span></div>
  <div class="card calendar-controls">
   <div class="row"><div><h3 style="margin:0">مواقيت الصلاة الشهرية</h3><p class="muted" style="margin:5px 0 0">اختر الشهر لعرض جميع الأيام ومواقيت الصلاة</p></div><span class="calendar-year" id="calendarYearLabel">٢٠٢٦</span></div>
   <label for="annualMonth">الشهر</label>
@@ -768,7 +1369,8 @@ body[data-theme="light"] .monthly-launch-copy small{color:#55718a}
  <div class="card"><div class="row"><h3 style="margin:0">مواقيت الصلاة اليومية</h3><span class="muted" id="annualCount">365 يوماً</span></div><div class="annual-table-wrap"><table class="annual-table monthly-prayer-table"><thead><tr><th>التاريخ</th><th>🌊<br>الفجر</th><th>☀️<br>الظهر</th><th>🌤️<br>العصر</th><th>🌅<br>المغرب</th><th>🌙<br>العشاء</th></tr></thead><tbody id="annualPrayerRows"><tr><td colspan="6" class="loading">اضغط «تحديث المواقيت» لعرض المواقيت السنوية.</td></tr></tbody></table></div></div>
 </section>
 <section id="settings" class="page">
- <div class="card">
+ <div class="section-stage settings-stage"><div class="stage-copy"><span class="stage-kicker">تجربتك • PERSONALIZE</span><h2>اجعل Ronahî أقرب إليك</h2><p>تحكّم بالموقع، المواقيت، التنبيهات، الصوت والمظهر من مكان واحد.</p></div><div class="settings-gear" aria-hidden="true">⚙</div></div>
+ <div class="card settings-card">
   <h3 id="settingsTitle">⚙ الإعدادات</h3>
   <label for="governorateSelect">المحافظة العراقية</label><select class="field" id="governorateSelect" aria-label="اختر المحافظة"></select>
   <label id="cityLabelText" for="citySelect">المدينة أو القضاء</label><select class="field" id="citySelect" aria-label="اختر المدينة"></select>
@@ -1053,7 +1655,9 @@ function updateNext(){
  $('progress').style.width=Math.max(0,Math.min(100,(now-prev.d)/(next.d-prev.d)*100))+'%';
  if($('homePrevTime'))$('homePrevTime').textContent=fmtTime(String(prev.d.getHours()).padStart(2,'0')+':'+String(prev.d.getMinutes()).padStart(2,'0'));
  if($('homeNextTime'))$('homeNextTime').textContent=fmtTime(String(next.d.getHours()).padStart(2,'0')+':'+String(next.d.getMinutes()).padStart(2,'0'));
- $('countdown').textContent=`المتبقي ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+ $('countdown').textContent=`المتبقي ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+ $('nextPrayer').setAttribute('aria-label',`الوقت المتبقي للصلاة القادمة ${String(hh).padStart(2,'0')} ساعة و${String(mm).padStart(2,'0')} دقيقة و${String(ss).padStart(2,'0')} ثانية`);
+ $('countdown').setAttribute('aria-live','off');
  window.currentKey=next.k;renderGrid();checkAdhan(now);
 }
 const ADHAN_SOURCES={"makkah": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Adhan_Makkah_%28%D8%A3%D8%B0%D8%A7%D9%86_%D9%85%D9%83%D8%A9_%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%85%D8%A9%29.mp3", "ali_mulla": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Ali_Ibn_Ahmad_Mala_-_HQ_%28%D8%B9%D9%84%D9%8A_%D8%A8%D9%86_%D8%A3%D8%AD%D9%85%D8%AF_%D9%85%D9%84%D8%A7%29.mp3", "abdulbasit": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Abdulbasit_Abdusamad_1_-_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%85%D8%B5%D8%B1%29.mp3", "abdulbasit_fajr": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Abdulbasit_Abdusamad_6_-_Fajr_Egypt_%28%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%81%D8%AC%D8%B1_%D9%85%D8%B5%D8%B1%29.mp3", "naeena": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Ahmed_Nuinaa_1_-_Egypt_%28%D8%A3%D8%AD%D9%85%D8%AF_%D9%86%D8%B9%D9%8A%D9%86%D8%B9_-_%D9%85%D8%B5%D8%B1%29.mp3", "iraqi": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Abdul_Rahman_Al_Arake_1_%28%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86_%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%29.mp3", "makkah_fajr": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Adhan_Fajr_Al_Haram_Al_Maki_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D9%83%D9%8A%29.mp3", "madinah_fajr": "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Adhan_Fajr_Al_Haram_Al_Madani_%28%D8%A3%D8%B0%D8%A7%D9%86_%D8%A7%D9%84%D9%81%D8%AC%D8%B1_%D8%A7%D9%84%D8%AD%D8%B1%D9%85_%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%29.mp3"};
@@ -1366,7 +1970,15 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  b.classList.add('active');target.classList.add('active');
  if(b.dataset.page==='qibla')qibla();if(b.dataset.page==='quran'&&!surahsCache.length)loadSurahs();if(b.dataset.page==='calendar'&&!annualPrayerData.length)loadAnnualCalendar();$('openMonthlyPrayerTable')?.addEventListener('click',()=>{const page=$('calendar');if(!page)return;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page==='calendar'));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='calendar'));if(!annualPrayerData.length)loadAnnualCalendar();window.scrollTo({top:0,behavior:'smooth'});});
-});function getAutomaticTheme(){
+});
+document.querySelectorAll('[data-shortcut]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const page=button.getAttribute('data-shortcut');
+  const tab=document.querySelector('.tab[data-page="'+page+'"]');
+  if(tab)tab.click();
+ });
+});
+function getAutomaticTheme(){
  const now=new Date(),minute=now.getHours()*60+now.getMinutes();
  // Duhok's bundled Bang timetable has no Sunrise field and its Maghrib values
  // are displayed in 12-hour format. Using them directly made 05:xx look like
@@ -1380,7 +1992,7 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
   const raw=String(timings.Maghrib||'').match(/(\d{1,2}):(\d{2})/);
   if(raw&&Number(raw[1])>=12)dayEnd=Number(raw[1])*60+Number(raw[2]);
  }
- return minute>=dayStart&&minute<dayEnd?'light':'midnight';
+ return minute>=dayStart&&minute<dayEnd?'emerald':'midnight';
 /* v1.52 — configurable pre-prayer reminders */
 const PRE_REMINDER_KEY='ronahi-pre-prayer-reminder-v1';
 let preReminderPrefs=(()=>{try{return JSON.parse(localStorage.getItem(PRE_REMINDER_KEY)||'{}')}catch(e){return {}}})();
@@ -1465,7 +2077,7 @@ function getAutomaticTheme(){
   const raw=String(timings.Maghrib||'').match(/(\d{1,2}):(\d{2})/);
   if(raw&&Number(raw[1])>=12)dayEnd=Number(raw[1])*60+Number(raw[2]);
  }
- return minute>=dayStart&&minute<dayEnd?'light':'midnight';
+ return minute>=dayStart&&minute<dayEnd?'emerald':'midnight';
 }
 function applyTheme(name,save=true){
  const selected=name==='auto'?'auto':(VALID_THEMES.includes(name)?name:'midnight');
@@ -1479,7 +2091,7 @@ function applyTheme(name,save=true){
  if(document.body){document.body.dataset.theme=theme;}
  const status=$('themeStatus');if(status)status.textContent=selected==='auto'?'الثيم التلقائي يعمل: نهاري وقت النهار وليلي بعد الغروب.':'تم تطبيق الثيم وحفظه تلقائياً.';
 }
-const savedTheme=(()=>{try{return localStorage.getItem('ronahi-theme')||'auto'}catch(e){return 'auto'}})();
+const savedTheme=(()=>{try{return localStorage.getItem('ronahi-theme')||'emerald'}catch(e){return 'auto'}})();
 document.documentElement.dataset.theme=savedTheme==='auto'?getAutomaticTheme():savedTheme;
 applyTheme(savedTheme,false);
 $('themeSelect').onchange=()=>applyTheme($('themeSelect').value,true);
@@ -1492,7 +2104,7 @@ function updateThemeChoices(){const selected=$('themeSelect')?.value||'auto';doc
 document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{applyTheme(b.dataset.themeChoice,true);updateThemeChoices();closeThemePicker();}));
 
 function refreshAutomaticTheme(){
- let selected='midnight';try{selected=localStorage.getItem('ronahi-theme')||'auto'}catch(e){}
+ let selected='midnight';try{selected=localStorage.getItem('ronahi-theme')||'emerald'}catch(e){}
  if(selected==='auto')applyTheme('auto',false);
 }
 $('cityInput').value=city;$('countryInput').value=country;$('method').value=method;$('school').value=school;let tas=(()=>{try{return Number(localStorage.getItem('ronahi-tasbih'))||0}catch(e){return 0}})();$('tasCount').textContent=tas;
