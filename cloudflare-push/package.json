@@ -1,0 +1,9 @@
+{
+  "name": "ronahi-push",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "web-push": "^3.6.7" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "scripts": { "deploy": "wrangler deploy" }
+}

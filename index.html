@@ -1248,13 +1248,6 @@ body[data-theme="light"] .btn.secondary{color:#244f7b;background:#e5edf6}
 .ayah .ayah-num{cursor:pointer}
 
 .quran-audio-actions a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.quran-tafsir-note{font-size:11px;line-height:1.8;margin:4px 0 8px}
-.quran-tafsir-box{margin-top:13px;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--surface-glass)}
-.quran-tafsir-heading,.quran-tafsir-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--text);font-size:12px}
-.quran-tafsir-heading strong{color:var(--gold2)}.quran-tafsir-heading label,.quran-tafsir-controls label{display:flex;align-items:center;gap:7px}
-.quran-tafsir-player{margin-top:10px;min-height:90px;overflow:hidden;border-radius:12px;background:#071510}
-.quran-tafsir-player iframe{display:block;width:100%;max-width:100%;aspect-ratio:16/9;border:0}
-.quran-tafsir-controls{justify-content:flex-start;margin-top:8px}.quran-tafsir-controls input{width:76px;min-width:76px;padding:6px}
 </style>
 <style id="ronahi-custom-logo-v312">
 .brand .logo{overflow:hidden;padding:0!important;background:transparent!important;border:1px solid #d9b45e!important;box-shadow:0 0 0 2px #d9b45e33,0 6px 18px #0006!important}
@@ -1433,13 +1426,7 @@ body[data-theme="light"] .btn.secondary{color:#244f7b;background:#e5edf6}
    <option value="ar.saoodshuraym">سعود الشريم</option>
   </select></label></div>
   <div class="quran-audio-actions"><button class="btn primary" id="quranPlay" type="button">▶ تشغيل من أول آية</button><button class="btn secondary" id="quranPause" type="button">Ⅱ إيقاف مؤقت</button><button class="btn secondary" id="quranStop" type="button">■ إيقاف</button></div>
-  <div class="quran-tafsir-box">
-   <div class="quran-tafsir-heading"><strong>🎧 التفسير الصوتي — تحسين إبراهيم دوسكي</strong><label><input type="checkbox" id="quranAutoTafsir" checked> تشغيل التفسير تلقائياً بعد كل سورة</label></div>
-   <div id="quranTafsirPlayer" class="quran-tafsir-player"><div id="quranTafsirPlayerMount"></div></div>
-   <p class="muted quran-tafsir-note">بعد انتهاء تلاوة السورة، يبدأ درس التفسير التالي من قائمة التشغيل، ثم تتابع تلاوة السورة التالية تلقائياً. يعتمد التطابق على ترتيب دروس قائمة التشغيل.</p>
-   <div class="quran-tafsir-controls"><label>رقم أول درس في القائمة <input id="quranTafsirStartIndex" class="field" type="number" min="1" value="1"></label><button class="btn secondary" id="quranTafsirReset" type="button">إعادة ترتيب الدروس</button></div>
-  </div>
-  <label class="quran-auto-next"><input type="checkbox" id="quranAutoNext" checked> متابعة التلاوة تلقائياً والانتقال إلى السورة التالية عند انتهاء السورة</label>
+<label class="quran-auto-next"><input type="checkbox" id="quranAutoNext" checked> متابعة التلاوة تلقائياً والانتقال إلى السورة التالية عند انتهاء السورة</label>
   <div id="quranAudioStatus" class="muted" aria-live="polite">اضغط على أي آية للاستماع منها، أو ابدأ التلاوة من أول السورة.</div>
  </div>
  <div class="quran-page-toolbar"><button class="btn secondary" id="prevQuranPage" type="button">الصفحة السابقة</button><span id="quranPageMeta" class="quran-page-meta">صفحة 1</span><button class="btn secondary" id="nextQuranPage" type="button">الصفحة التالية</button></div><div id="ayahList" class="ayah-list"></div><div class="quran-page-footer"><button class="btn secondary" id="prevQuranPageBottom" type="button">السابق</button><span id="quranPageMetaBottom" class="muted"></span><button class="btn secondary" id="nextQuranPageBottom" type="button">التالي</button></div></div>
@@ -1517,7 +1504,7 @@ body[data-theme="light"] .btn.secondary{color:#244f7b;background:#e5edf6}
  </div>
  <div class="card">
   <h3 id="reminderTitle">🌙 تذكير بالصلاة</h3>
-  <p id="reminderDesc" class="muted">فعّل التنبيهات لتذكيرك عندما يكون التطبيق مفتوحاً</p>
+  <p id="reminderDesc" class="muted">فعّل الإشعارات السحابية لتصلك قبل الصلاة بـ30 دقيقة وعند دخول وقتها حتى بعد إغلاق التطبيق</p>
   <button class="btn" id="notifyBtn" type="button">تفعيل الإشعارات</button>
  </div>
  <div class="card" id="prePrayerReminderCard">
@@ -1526,7 +1513,7 @@ body[data-theme="light"] .btn.secondary{color:#244f7b;background:#e5edf6}
   <label for="preReminderEnabled">تفعيل التنبيه المسبق</label>
   <select class="field" id="preReminderEnabled"><option value="off">متوقف</option><option value="on">مفعّل</option></select>
   <label for="preReminderMinutes">التنبيه قبل الصلاة بكم دقيقة؟</label>
-  <select class="field" id="preReminderMinutes"><option value="5">5 دقائق</option><option value="10" selected>10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة واحدة</option></select>
+  <select class="field" id="preReminderMinutes"><option value="5">5 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة واحدة</option></select>
   <label for="preReminderSound">صوت التنبيه عند فتح التطبيق</label>
   <select class="field" id="preReminderSound"><option value="chime">رنين هادئ</option><option value="bell">جرس لطيف</option><option value="soft">نغمة ناعمة</option><option value="none">بدون صوت</option></select>
   <button class="btn secondary" id="preReminderTest" type="button">تجربة صوت التنبيه</button>
@@ -2098,7 +2085,7 @@ function highlightQuranAyah(ayahNumber){
  if(el){el.classList.add('playing-ayah');el.scrollIntoView({behavior:'smooth',block:'center'})}
 }
 function stopQuranAudio(reset=true){
- quranPlaybackToken++;quranPlaying=false;quranTafsirPending=null;try{quranTafsirPlayer?.pauseVideo()}catch(e){}
+ quranPlaybackToken++;quranPlaying=false;
  if(quranAudio){quranAudio.pause();quranAudio.onended=null;quranAudio.onerror=null;quranAudio=null}
  if(reset){quranCurrentAyah=0;clearQuranHighlight()}if($('quranPause'))$('quranPause').textContent='Ⅱ إيقاف مؤقت';
  quranStatus('تم إيقاف التلاوة.');
@@ -2115,10 +2102,6 @@ async function playQuranAyah(ayahNumber,token,edition){
  const ayah=allAyahs.find(a=>a.numberInSurah===ayahNumber);
  if(!ayah){
   quranPlaying=false;clearQuranHighlight();
-  if($('quranAutoTafsir')?.checked){
-   quranStatus(`انتهت تلاوة سورة ${$('readerTitle').textContent}. جارٍ تشغيل درس التفسير الصوتي...`);
-   playNextTafsirThenContinue(edition,token);return;
-  }
   if($('quranAutoNext')?.checked&&activeSurahNumber<114){
    const nextSurah=activeSurahNumber+1;quranStatus('انتهت السورة. جارٍ الانتقال إلى السورة التالية...');
    await openSurah(nextSurah);if(token!==quranPlaybackToken)return;quranPlaying=true;quranCurrentAyah=1;
@@ -2144,16 +2127,6 @@ async function playQuranAyah(ayahNumber,token,edition){
   await quranAudio.play();
  }catch(error){if(token===quranPlaybackToken){quranPlaying=false;quranStatus('تعذر تحميل التلاوة. تحقق من اتصال الإنترنت ثم حاول مجدداً.')}}
 }
-// Audio tafsir playlist. One lesson is played after each completed surah; the playlist index advances sequentially.
-const QURAN_TAFSIR_PLAYLIST='PLe1V715_dgK1DWa-s0vsq4LTP0xCJMfQV';
-let quranTafsirPlayer=null,quranTafsirReady=false,quranTafsirIndex=0,quranTafsirPending=null;
-function loadQuranTafsirApi(){if(window.YT?.Player){initQuranTafsirPlayer();return}if(!document.getElementById('youtubeIframeApi')){const tag=document.createElement('script');tag.id='youtubeIframeApi';tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag)} }
-function initQuranTafsirPlayer(){if(quranTafsirPlayer||!window.YT?.Player)return;quranTafsirPlayer=new YT.Player('quranTafsirPlayerMount',{width:'100%',height:'210',playerVars:{listType:'playlist',list:QURAN_TAFSIR_PLAYLIST,playsinline:1,rel:0},events:{onReady:()=>{quranTafsirReady=true;if(quranTafsirPending)startQueuedTafsir()},onStateChange:e=>{if(e.data===YT.PlayerState.ENDED){finishTafsirLesson()}}}})}
-window.onYouTubeIframeAPIReady=initQuranTafsirPlayer;
-function playNextTafsirThenContinue(edition,token){quranTafsirPending={edition,token};loadQuranTafsirApi();if(quranTafsirReady)startQueuedTafsir()}
-function startQueuedTafsir(){if(!quranTafsirPending||!quranTafsirReady)return;const pending=quranTafsirPending;quranTafsirPending=null;if(pending.token!==quranPlaybackToken)return;const chosen=Math.max(0,Number($('quranTafsirStartIndex')?.value||1)-1);if(quranTafsirIndex<chosen)quranTafsirIndex=chosen;try{quranTafsirPlayer.loadPlaylist({list:QURAN_TAFSIR_PLAYLIST,listType:'playlist',index:quranTafsirIndex});quranTafsirPlayer.playVideo();quranStatus(`يُشغّل الآن درس التفسير رقم ${quranTafsirIndex+1}.`)}catch(e){quranStatus('تعذر تشغيل التفسير. اضغط تشغيل داخل مشغل YouTube ثم تابع.')}}
-async function finishTafsirLesson(){quranTafsirIndex++;try{quranTafsirPlayer.stopVideo()}catch(e){}const pending={edition:quranCurrentEdition,token:quranPlaybackToken};if($('quranAutoNext')?.checked&&activeSurahNumber<114){const nextSurah=activeSurahNumber+1;quranStatus('انتهى درس التفسير. جارٍ الانتقال إلى السورة التالية...');await openSurah(nextSurah);if(pending.token!==quranPlaybackToken)return;quranPlaying=true;quranCurrentAyah=1;await playQuranAyah(1,quranPlaybackToken,pending.edition)}else{quranStatus('انتهى درس التفسير الصوتي.');quranPlaying=false}}
-$('quranTafsirReset')?.addEventListener('click',()=>{quranTafsirIndex=Math.max(0,Number($('quranTafsirStartIndex')?.value||1)-1);quranStatus('تم ضبط بداية قائمة دروس التفسير.')});
 $('quranPlay')?.addEventListener('click',()=>playQuranFromAyah(1));
 $('quranPause')?.addEventListener('click',async()=>{if(quranAudio&&quranPlaying){quranAudio.pause();quranPlaying=false;$('quranPause').textContent='▶ متابعة';quranStatus('التلاوة متوقفة مؤقتاً. اضغط متابعة لإكمال الآية الحالية.')}else if(quranAudio&&!quranPlaying){try{await quranAudio.play();quranPlaying=true;$('quranPause').textContent='Ⅱ إيقاف مؤقت';quranStatus(`متابعة تلاوة الآية ${quranCurrentAyah}...`)}catch(e){quranStatus('تعذر متابعة التلاوة. حاول تشغيل الآية مرة أخرى.')}}});
 $('quranStop')?.addEventListener('click',()=>stopQuranAudio(true));
@@ -2219,8 +2192,8 @@ function getAutomaticTheme(){
 /* v1.52 — configurable pre-prayer reminders */
 const PRE_REMINDER_KEY='ronahi-pre-prayer-reminder-v1';
 let preReminderPrefs=(()=>{try{return JSON.parse(localStorage.getItem(PRE_REMINDER_KEY)||'{}')}catch(e){return {}}})();
-function renderPreReminderPrefs(){ $('preReminderEnabled').value=preReminderPrefs.enabled?'on':'off'; $('preReminderMinutes').value=String(preReminderPrefs.minutes||10); $('preReminderSound').value=preReminderPrefs.sound||'chime'; }
-function savePreReminderPrefs(){ preReminderPrefs={enabled:$('preReminderEnabled').value==='on',minutes:Number($('preReminderMinutes').value)||10,sound:$('preReminderSound').value||'chime'};try{localStorage.setItem(PRE_REMINDER_KEY,JSON.stringify(preReminderPrefs))}catch(e){} }
+function renderPreReminderPrefs(){ $('preReminderEnabled').value=preReminderPrefs.enabled===false?'off':'on'; $('preReminderMinutes').value=String(preReminderPrefs.minutes||30); $('preReminderSound').value=preReminderPrefs.sound||'chime'; }
+function savePreReminderPrefs(){ preReminderPrefs={enabled:$('preReminderEnabled').value==='on',minutes:Number($('preReminderMinutes').value)||30,sound:$('preReminderSound').value||'chime'};try{localStorage.setItem(PRE_REMINDER_KEY,JSON.stringify(preReminderPrefs))}catch(e){} }
 function playPreReminderTone(){const kind=$('preReminderSound').value;if(kind==='none')return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx(),now=ctx.currentTime;const notes=kind==='bell'?[880,1175]:kind==='soft'?[523,659]:[659,784,988];notes.forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,now+i*.18);gain.gain.exponentialRampToValueAtTime(.12,now+i*.18+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.18+.32);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*.18);osc.stop(now+i*.18+.34)});setTimeout(()=>ctx.close().catch(()=>{}),1400)}catch(e){}}
 $('preReminderTest').onclick=()=>playPreReminderTone();renderPreReminderPrefs();
 const WEB_REMINDER_SENT_KEY='ronahi-web-pre-reminder-sent';
@@ -2251,10 +2224,29 @@ async function schedulePrePrayerNotifications(){
 }
 if(!window.ronahiWebReminderTimer){window.ronahiWebReminderTimer=setInterval(()=>{if(document.visibilityState==='visible')checkWebPrePrayerReminder(new Date())},15000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkWebPrePrayerReminder(new Date())});}
 $('savePreReminder').onclick=async()=>{savePreReminderPrefs();if(preReminderPrefs.enabled){await schedulePrePrayerNotifications();toast('تم حفظ إعدادات التنبيه المسبق')}else{const pl=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(pl&&pl.cancel){try{await pl.cancel({notifications:Array.from({length:35},(_,i)=>({id:52000+i}))})}catch(e){}}$('preReminderStatus').textContent='تم إيقاف التنبيهات المسبقة.';toast('تم إيقاف التنبيهات المسبقة')}};
-}$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){toast('المتصفح لا يدعم الإشعارات');return}let p=await Notification.requestPermission();toast(p==='granted'?'تم السماح بالإشعارات':'لم يتم السماح بالإشعارات')};$('calibrate').onclick=startDeviceCompass;
+}async function ronahiEnablePush(){
+ if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){toast('هذا المتصفح لا يدعم إشعارات Push');return false;}
+ if(!/^https:$/.test(location.protocol)&&location.hostname!=='localhost'){toast('يجب تشغيل Ronahî من رابط HTTPS حتى تعمل الإشعارات');return false;}
+ try{
+  let permission=Notification.permission;if(permission==='default')permission=await Notification.requestPermission();
+  if(permission!=='granted'){toast('يرجى السماح بإشعارات Ronahî من إعدادات المتصفح');return false;}
+  const reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;
+  const keyResponse=await fetch('/api/vapid-public-key',{cache:'no-store'});
+  if(!keyResponse.ok)throw Error('push-backend-not-ready');
+  const keyData=await keyResponse.json();if(!keyData.publicKey)throw Error('missing-vapid-key');
+  const b64=keyData.publicKey;const padded=b64+'='.repeat((4-b64.length%4)%4);const raw=atob(padded.replace(/-/g,'+').replace(/_/g,'/'));const appKey=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)appKey[i]=raw.charCodeAt(i);
+  let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:appKey});
+  const payload={subscription:sub.toJSON(),city,country,latitude:lat,longitude:lon,method,school,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Baghdad',reminderMinutes:Number(preReminderPrefs.minutes||30),beforeEnabled:preReminderPrefs.enabled!==false,atPrayerEnabled:true};
+  const saved=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  if(!saved.ok)throw Error('subscription-save-failed');
+  const status=$('preReminderStatus');if(status)status.textContent='تم ربط الإشعارات السحابية: قبل الصلاة بـ30 دقيقة وعند دخول الوقت، حتى عند إغلاق الصفحة. يجب إكمال إعداد الخادم السحابي أولاً.';
+  toast('تم تفعيل اشتراك الإشعارات على هذا الجهاز');return true;
+ }catch(e){console.error('Ronahi Push setup:',e);toast('خدمة الإشعارات السحابية لم تُنشر بعد. راجع ملف إعداد Cloudflare المرفق.');const status=$('preReminderStatus');if(status)status.textContent='تم تجهيز التطبيق لاستقبال Push، لكن يلزم نشر خادم Cloudflare وإضافة مفاتيح VAPID قبل وصول الإشعارات عند إغلاق التطبيق.';return false;}
+}
+$('notifyBtn').onclick=ronahiEnablePush;$('calibrate').onclick=startDeviceCompass;
 
 const LANGS={
-ar:{dir:'rtl',tagline:'رفيقك للصلاة والذكر',home:'الرئيسية',qibla:'القبلة',adhkar:'الأذكار',tasbih:'المسبحة',quran:'القرآن',settings:'الإعدادات',times:'مواقيت الصلاة',next:'الصلاة القادمة',remaining:'متبقي',hour:'ساعة',minute:'دقيقة',second:'ثانية',reminder:'🌙 تذكير بالصلاة',reminderDesc:'فعّل التنبيهات لتذكيرك عندما يكون التطبيق مفتوحاً',enable:'تفعيل',qiblaTitle:'🧭 اتجاه القبلة',qiblaDesc:'اتجاه الكعبة المشرفة من موقعك المحدد',calibrate:'استخدام بوصلة الجهاز',adhkarTitle:'🤲 أذكار مختارة',tasbihTitle:'📿 المسبحة الإلكترونية',tap:'اضغط للتسبيح',reset:'إعادة العداد',city:'المدينة',country:'الدولة',method:'طريقة الحساب',school:'حساب العصر',language:'لغة التطبيق',save:'حفظ وتحديث المواقيت',about:'حول التطبيق',names:['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'],hijri:'التاريخ الهجري',loading:'جارٍ تحميل المواقيت'},
+ar:{dir:'rtl',tagline:'رفيقك للصلاة والذكر',home:'الرئيسية',qibla:'القبلة',adhkar:'الأذكار',tasbih:'المسبحة',quran:'القرآن',settings:'الإعدادات',times:'مواقيت الصلاة',next:'الصلاة القادمة',remaining:'متبقي',hour:'ساعة',minute:'دقيقة',second:'ثانية',reminder:'🌙 تذكير بالصلاة',reminderDesc:'فعّل الإشعارات السحابية لتصلك قبل الصلاة بـ30 دقيقة وعند دخول وقتها حتى بعد إغلاق التطبيق',enable:'تفعيل',qiblaTitle:'🧭 اتجاه القبلة',qiblaDesc:'اتجاه الكعبة المشرفة من موقعك المحدد',calibrate:'استخدام بوصلة الجهاز',adhkarTitle:'🤲 أذكار مختارة',tasbihTitle:'📿 المسبحة الإلكترونية',tap:'اضغط للتسبيح',reset:'إعادة العداد',city:'المدينة',country:'الدولة',method:'طريقة الحساب',school:'حساب العصر',language:'لغة التطبيق',save:'حفظ وتحديث المواقيت',about:'حول التطبيق',names:['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'],hijri:'التاريخ الهجري',loading:'جارٍ تحميل المواقيت'},
 'ku':{dir:'rtl',tagline:'Hevalê te ji bo nimêj û zikrê',home:'سەرەکی',qibla:'قیبلە',adhkar:'زیکر',tasbih:'تەسبیح',quran:'قورئان',settings:'ڕێکخستن',times:'کاتێن نڤێژێ',next:'نڤێژا دهێت',remaining:'مای',hour:'دەمژمێر',minute:'خولەک',second:'چرکە',reminder:'🌙 بیرخستنەوەیا نڤێژێ',reminderDesc:'ئاگەهداریان چالاک بکە بۆ بیرخستنەوە ل دەمێ ڤەکریا بەرنامەیێ',enable:'چالاک بکە',qiblaTitle:'🧭 ئاراستەیا قیبلەیێ',qiblaDesc:'ئاراستەیا کەعبەیێ ژ جهێ تە',calibrate:'بکارئینانا بۆسۆلا تەلەفۆنێ',adhkarTitle:'🤲 زیکرێن هەلبژارتی',tasbihTitle:'📿 تەسبیحا ئەلیکترۆنی',tap:'بۆ تەسبیحێ لێ بدە',reset:'ژمارەکێ ڤەگەرینە',city:'باژێر',country:'وەلات',method:'رێکا حسابکرنێ',school:'حسابا عەسرێ',language:'زمانێ بەرنامەیێ',save:'پاراستن و نووکرنا کاتان',about:'دەربارەی بەرنامەیێ',names:['بەیانی','ڕۆژهەلاتن','نیوەڕۆ','عەسر','مەغریب','عیشا'],hijri:'مێژوویا هیجری',loading:'کاتێن نڤێژێ دهێنە بارکرن'},
 en:{dir:'ltr',quran:'Quran',tagline:'Your companion for prayer and remembrance',home:'Home',qibla:'Qibla',adhkar:'Adhkar',settings:'Settings',times:'Prayer Times',next:'Next prayer',remaining:'Remaining',hour:'h',minute:'m',second:'s',reminder:'🌙 Prayer reminder',reminderDesc:'Enable notifications for reminders while the app is open',enable:'Enable',qiblaTitle:'🧭 Qibla direction',qiblaDesc:'Direction of the Kaaba from your selected location',calibrate:'Use device compass',adhkarTitle:'🤲 Selected adhkar',tasbihTitle:'📿 Digital tasbih',tap:'Tap to count',reset:'Reset counter',city:'City',country:'Country',method:'Calculation method',school:'Asr calculation',language:'App language',save:'Save and refresh times',about:'About',names:['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'],hijri:'Hijri date',loading:'Loading prayer times'},
 tr:{dir:'ltr',tagline:'Namaz ve zikir için yol arkadaşınız',home:'Ana sayfa',qibla:'Kıble',adhkar:'Dualar',tasbih:'Tesbih',quran:'Kur’an',settings:'Ayarlar',times:'Namaz vakitleri',next:'Sonraki namaz',remaining:'Kalan',hour:'sa',minute:'dk',second:'sn',reminder:'🌙 Namaz hatırlatıcısı',reminderDesc:'Uygulama açıkken hatırlatma almak için bildirimleri açın',enable:'Etkinleştir',qiblaTitle:'🧭 Kıble yönü',qiblaDesc:'Seçtiğiniz konumdan Kâbe yönü',calibrate:'Cihaz pusulasını kullan',adhkarTitle:'🤲 Seçilmiş zikirler',tasbihTitle:'📿 Dijital tesbih',tap:'Saymak için dokunun',reset:'Sayacı sıfırla',city:'Şehir',country:'Ülke',method:'Hesaplama yöntemi',school:'İkindi hesabı',language:'Uygulama dili',save:'Kaydet ve vakitleri yenile',about:'Hakkında',names:['İmsak','Güneş','Öğle','İkindi','Akşam','Yatsı'],hijri:'Hicri tarih',loading:'Namaz vakitleri yükleniyor'},

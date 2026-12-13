@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS subscriptions (
+ id TEXT PRIMARY KEY, endpoint TEXT NOT NULL UNIQUE, subscription_json TEXT NOT NULL, city TEXT NOT NULL, country TEXT NOT NULL, latitude REAL NOT NULL, longitude REAL NOT NULL, method TEXT NOT NULL DEFAULT '3', school TEXT NOT NULL DEFAULT '0', timezone TEXT NOT NULL DEFAULT 'Asia/Baghdad', reminder_minutes INTEGER NOT NULL DEFAULT 30, before_enabled INTEGER NOT NULL DEFAULT 1, at_prayer_enabled INTEGER NOT NULL DEFAULT 1, active INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS sent_notifications (
+ notification_key TEXT PRIMARY KEY, sent_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
