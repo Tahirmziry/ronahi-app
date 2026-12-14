@@ -2273,7 +2273,7 @@ $('savePreReminder').onclick=async()=>{savePreReminderPrefs();if(preReminderPref
   const b64=keyData.publicKey;const padded=b64+'='.repeat((4-b64.length%4)%4);const raw=atob(padded.replace(/-/g,'+').replace(/_/g,'/'));const appKey=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)appKey[i]=raw.charCodeAt(i);
   let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:appKey});
   const payload={subscription:sub.toJSON(),city,country,latitude:lat,longitude:lon,method,school,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Baghdad',reminderMinutes:Number(preReminderPrefs.minutes||30),beforeEnabled:preReminderPrefs.enabled!==false,atPrayerEnabled:true};
-  const saved=await fetch('https://1ronahi-push.tahirhassan49.workers.dev/api/subscribe',,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const saved=await fetch('https://1ronahi-push.tahirhassan49.workers.dev/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   if(!saved.ok)throw Error('subscription-save-failed');
   const status=$('preReminderStatus');if(status)status.textContent='تم ربط الإشعارات السحابية: قبل الصلاة بـ30 دقيقة وعند دخول الوقت، حتى عند إغلاق الصفحة. يجب إكمال إعداد الخادم السحابي أولاً.';
   toast('تم تفعيل اشتراك الإشعارات على هذا الجهاز');return true;
