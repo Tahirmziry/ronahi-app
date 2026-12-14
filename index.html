@@ -1249,44 +1249,45 @@ body[data-theme="light"] .btn.secondary{color:#244f7b;background:#e5edf6}
 
 .quran-audio-actions a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 
-/* v3.15 desktop navigation fix: center the dock and show all six tabs */
-@media (min-width: 761px) {
+/* Ronahî v3.14 — desktop navigation: keep all six sections visible, including Settings */
+@media (min-width: 601px) {
   .tabs {
+    position: fixed !important;
     left: 50% !important;
     right: auto !important;
     transform: translateX(-50%) !important;
-    width: min(760px, calc(100% - 32px)) !important;
-    max-width: 760px !important;
+    bottom: 12px !important;
+    width: min(900px, calc(100% - 40px)) !important;
+    max-width: 900px !important;
     box-sizing: border-box !important;
+    z-index: 100 !important;
   }
   .tabs .tabrow {
+    display: grid !important;
     width: 100% !important;
-    max-width: none !important;
+    max-width: 900px !important;
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    gap: 6px !important;
+    gap: 8px !important;
   }
   .tabs .tab {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     min-width: 0 !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere;
+    min-height: 62px !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+  }
+  .tabs .tab[data-page="settings"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
 }
-
 </style>
 <style id="ronahi-custom-logo-v312">
 .brand .logo{overflow:hidden;padding:0!important;background:transparent!important;border:1px solid #d9b45e!important;box-shadow:0 0 0 2px #d9b45e33,0 6px 18px #0006!important}
 .brand .logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-
-/* Settings navigation and fixed bottom bar accessibility */
-.settings-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 16px}
-.settings-shortcuts button{min-height:46px;padding:10px 12px;border:1px solid #d9c17b45;border-radius:14px;background:linear-gradient(145deg,#12382f,#0b241e);color:var(--txt);font:inherit;font-size:13px;text-align:right;cursor:pointer}
-.settings-shortcuts button:active{transform:scale(.98)}
-#settings .card{scroll-margin-top:18px}
-.tabs{z-index:60;padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}
-.tabrow{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;max-width:760px!important;width:100%;gap:3px!important}
-.tab{min-width:0!important;white-space:nowrap;font-size:clamp(8px,1.5vw,11px)!important}
-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
-@media(max-width:390px){.settings-shortcuts{grid-template-columns:1fr 1fr}.tab .ico{font-size:17px!important}.tab{padding-left:0!important;padding-right:0!important}}
 </style>
 
 </head>
@@ -1517,16 +1518,8 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
  <div class="card"><div class="row"><h3 style="margin:0">مواقيت الصلاة اليومية</h3><span class="muted" id="annualCount">365 يوماً</span></div><div class="annual-table-wrap"><table class="annual-table monthly-prayer-table"><thead><tr><th>التاريخ</th><th>🌊<br>الفجر</th><th>☀️<br>الظهر</th><th>🌤️<br>العصر</th><th>🌅<br>المغرب</th><th>🌙<br>العشاء</th></tr></thead><tbody id="annualPrayerRows"><tr><td colspan="6" class="loading">اضغط «تحديث المواقيت» لعرض المواقيت السنوية.</td></tr></tbody></table></div></div>
 </section>
 <section id="settings" class="page">
- <nav class="settings-shortcuts" aria-label="أقسام الإعدادات">
-  <button type="button" data-settings-target="settingsLocation">📍 الموقع والمواقيت</button>
-  <button type="button" data-settings-target="notificationSettingsCard">🔔 الإشعارات</button>
-  <button type="button" data-settings-target="adhanCard">🕌 الأذان والصوت</button>
-  <button type="button" data-settings-target="settingsAppearance">🎨 المظهر</button>
-  <button type="button" data-settings-target="settingsLanguage">🌐 اللغة</button>
-  <button type="button" data-settings-target="settingsAbout">ℹ️ حول التطبيق</button>
- </nav>
  <div class="section-stage settings-stage"><div class="stage-copy"><span class="stage-kicker">تجربتك • PERSONALIZE</span><h2>اجعل Ronahî أقرب إليك</h2><p>تحكّم بالموقع، المواقيت، التنبيهات، الصوت والمظهر من مكان واحد.</p></div><div class="settings-gear" aria-hidden="true">⚙</div></div>
- <div class="card settings-card" id="settingsLocation">
+ <div class="card settings-card">
   <h3 id="settingsTitle">⚙ الإعدادات</h3>
   <label for="governorateSelect">المحافظة العراقية</label><select class="field" id="governorateSelect" aria-label="اختر المحافظة"></select>
   <label id="cityLabelText" for="citySelect">المدينة أو القضاء</label><select class="field" id="citySelect" aria-label="اختر المدينة"></select>
@@ -1545,7 +1538,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
   <button class="btn" id="interactionSoundToggle" type="button" aria-pressed="false">الأصوات: متوقفة</button>
   <p class="muted" id="interactionSoundHint" style="margin:8px 0 0">يمكنك تشغيلها أو إيقافها في أي وقت. تتوقف مؤثرات Ronahî تلقائياً أثناء تشغيل الأذان وتعود بعد انتهائه.</p>
  </div>
- <div class="card" id="notificationSettingsCard">
+ <div class="card">
   <h3 id="reminderTitle">🌙 تذكير بالصلاة</h3>
   <p id="reminderDesc" class="muted">فعّل الإشعارات السحابية لتصلك قبل الصلاة بـ30 دقيقة وعند دخول وقتها حتى بعد إغلاق التطبيق</p>
   <button class="btn" id="notifyBtn" type="button">تفعيل الإشعارات</button>
@@ -1563,9 +1556,8 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
   <button class="btn" id="savePreReminder" type="button">حفظ إعدادات التنبيه</button>
   <p class="hint" id="preReminderStatus">فعّل الإشعارات ليذكّرك التطبيق قبل الصلاة بالمدة التي تختارها أثناء فتح التطبيق. التنبيه عند إغلاق التطبيق يحتاج خدمة Push خارجية أو نسخة Native.</p>
  </div>
- <div class="card" id="settingsLanguage"><h3>🌐 لغة التطبيق</h3><p class="muted">اختر اللغة التي تريد استخدامها في Ronahî.</p>
-<select class="field" id="language" aria-label="لغة التطبيق"><option value="ar">العربية</option><option value="ku">Kurdî – Badînî</option><option value="ku-sorani">کوردی – سۆرانی</option><option value="en">English</option><option value="tr">Türkçe</option><option value="fa">فارسی</option></select></div>
-<div class="card theme-card" id="settingsAppearance"><h3>🎨 المظهر والخلفيات</h3>
+ <select class="field" id="language" aria-label="لغة التطبيق" style="display:none"><option value="ar">العربية</option><option value="ku">Kurdî – Badînî</option><option value="ku-sorani">کوردی – سۆرانی</option><option value="en">English</option><option value="tr">Türkçe</option><option value="fa">فارسی</option></select>
+<div class="card theme-card"><h3>🎨 المظهر والخلفيات</h3>
 <div class="muted">كل ثيم يغيّر هوية التطبيق كاملة: الخلفية والزخارف وشكل البطاقات والساعة والأزرار والخطوط وشريط التنقل والبوصلة والمسبحة.</div>
 <select class="field" id="themeSelect" style="display:none">
 <option value="auto">تلقائي – يتغير حسب الشروق والغروب</option>
@@ -1577,7 +1569,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
 <option value="desert">محراب رملي – ملمس ورقي وأقواس تراثية</option>
 <option value="light">نهاري – تصميم نظيف ومسطح ومشرق</option>
 </select>
-<div class="hint" id="themeStatus">يتم حفظ اختيارك تلقائياً.</div></div><div class="card" id="settingsAbout"><h3 id="aboutTitle">حول التطبيق</h3><div class="muted">Ronahî<br>الإصدار 1.9<br>تطبيق ويب تجريبي لمواقيت الصلاة والقبلة والأذكار.</div></div></section>
+<div class="hint" id="themeStatus">يتم حفظ اختيارك تلقائياً.</div></div><div class="card"><h3 id="aboutTitle">حول التطبيق</h3><div class="muted">Ronahî<br>الإصدار 1.9<br>تطبيق ويب تجريبي لمواقيت الصلاة والقبلة والأذكار.</div></div></section>
 
 <div class="theme-picker-overlay" id="themePickerOverlay" hidden>
  <div class="theme-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="themePickerTitle">
@@ -2485,7 +2477,5 @@ window.addEventListener('focus',refreshAutomaticTheme);
 })();
 
 
-
-document.addEventListener('click',function(e){const b=e.target.closest('[data-settings-target]');if(!b)return;const target=document.getElementById(b.dataset.settingsTarget);if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}});
 </script>
 </body></html>

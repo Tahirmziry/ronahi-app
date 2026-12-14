@@ -1,0 +1,16 @@
+name = "1ronahi-push"
+main = "src/index.js"
+compatibility_date = "2026-12-13"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "../"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ronahi-push"
+database_id = "cfd31529-414e-4695-9f0c-0059c3bc4c68"
+
+[triggers]
+crons = ["* * * * *"]
