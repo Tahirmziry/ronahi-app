@@ -1248,6 +1248,30 @@ body[data-theme="light"] .btn.secondary{color:#244f7b;background:#e5edf6}
 .ayah .ayah-num{cursor:pointer}
 
 .quran-audio-actions a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* v3.15 desktop navigation fix: center the dock and show all six tabs */
+@media (min-width: 761px) {
+  .tabs {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: min(760px, calc(100% - 32px)) !important;
+    max-width: 760px !important;
+    box-sizing: border-box !important;
+  }
+  .tabs .tabrow {
+    width: 100% !important;
+    max-width: none !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .tabs .tab {
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+}
+
 </style>
 <style id="ronahi-custom-logo-v312">
 .brand .logo{overflow:hidden;padding:0!important;background:transparent!important;border:1px solid #d9b45e!important;box-shadow:0 0 0 2px #d9b45e33,0 6px 18px #0006!important}
