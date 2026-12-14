@@ -2225,6 +2225,7 @@ function getAutomaticTheme(){
   if(raw&&Number(raw[1])>=12)dayEnd=Number(raw[1])*60+Number(raw[2]);
  }
  return minute>=dayStart&&minute<dayEnd?'emerald':'midnight';
+}
 /* v1.52 — configurable pre-prayer reminders */
 const PRE_REMINDER_KEY='ronahi-pre-prayer-reminder-v1';
 let preReminderPrefs=(()=>{try{return JSON.parse(localStorage.getItem(PRE_REMINDER_KEY)||'{}')}catch(e){return {}}})();
@@ -2260,7 +2261,7 @@ async function schedulePrePrayerNotifications(){
 }
 if(!window.ronahiWebReminderTimer){window.ronahiWebReminderTimer=setInterval(()=>{if(document.visibilityState==='visible')checkWebPrePrayerReminder(new Date())},15000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkWebPrePrayerReminder(new Date())});}
 $('savePreReminder').onclick=async()=>{savePreReminderPrefs();if(preReminderPrefs.enabled){await schedulePrePrayerNotifications();toast('تم حفظ إعدادات التنبيه المسبق')}else{const pl=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(pl&&pl.cancel){try{await pl.cancel({notifications:Array.from({length:35},(_,i)=>({id:52000+i}))})}catch(e){}}$('preReminderStatus').textContent='تم إيقاف التنبيهات المسبقة.';toast('تم إيقاف التنبيهات المسبقة')}};
-}async function ronahiEnablePush(){
+async function ronahiEnablePush(){
  if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){toast('هذا المتصفح لا يدعم إشعارات Push');return false;}
  if(!/^https:$/.test(location.protocol)&&location.hostname!=='localhost'){toast('يجب تشغيل Ronahî من رابط HTTPS حتى تعمل الإشعارات');return false;}
  try{
