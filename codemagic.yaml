@@ -1,0 +1,37 @@
+
+workflows:
+  ronahi-ios:
+    name: Ronahi iOS Build
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    environment:
+      node: 22
+      xcode: latest
+      cocoapods: default
+
+    scripts:
+      - name: Install dependencies
+        script: npm install
+
+      - name: Prepare web assets
+        script: npm run build
+
+      - name: Add iOS platform
+        script: npx cap add ios
+
+      - name: Sync iOS project
+        script: npx cap sync ios
+
+      - name: Build iOS app
+        script: |
+          cd ios/App
+          xcodebuild -project App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+    artifacts:
+      - ios/App/build/Build/Products/Release-iphoneos/*.app
