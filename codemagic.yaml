@@ -7,7 +7,7 @@ workflows:
 
     environment:
       node: 22
-      xcode: latest
+      xcode: 16.4
       cocoapods: default
 
     scripts:
@@ -22,11 +22,12 @@ workflows:
 
       - name: Sync iOS project
         script: npx cap sync ios
-        
-      - name: Set iOS deployment target
+
+      - name: Validate Xcode project
         script: |
-          perl -0pi -e 's/IPHONEOS_DEPLOYMENT_TARGET = 14\.0;/IPHONEOS_DEPLOYMENT_TARGET = 15.0/g' ios/App/App.xcodeproj/project.pbxproj
-            
+          test -f ios/App/App.xcodeproj/project.pbxproj
+          plutil -lint ios/App/App.xcodeproj/project.pbxproj
+
       - name: Build iOS app
         script: |
           cd ios/App
@@ -35,6 +36,7 @@ workflows:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
+            IPHONEOS_DEPLOYMENT_TARGET=15.0 \
             CODE_SIGNING_ALLOWED=NO
 
     artifacts:
