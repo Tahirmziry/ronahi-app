@@ -23,9 +23,9 @@ workflows:
       - name: Sync iOS project
         script: npx cap sync ios
         
-       - name: Set iOS deployment target
+      - name: Set iOS deployment target
         script: |
-        perl -0pi -e 's/IPHONEOS_DEPLOYMENT_TARGET = 14\.0;/IPHONEOS_DEPLOYMENT_TARGET = 15.0/g' ios/App/App.xcodeproj/project.pbxproj
+          perl -0pi -e 's/IPHONEOS_DEPLOYMENT_TARGET = 14\.0;/IPHONEOS_DEPLOYMENT_TARGET = 15.0/g' ios/App/App.xcodeproj/project.pbxproj
             
       - name: Build iOS app
         script: |
