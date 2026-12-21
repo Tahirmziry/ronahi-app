@@ -48,5 +48,12 @@ workflows:
             IPHONEOS_DEPLOYMENT_TARGET=15.0 \
             CODE_SIGNING_ALLOWED=NO
 
-    artifacts:
-      - ios/App/build/Build/Products/Release-iphoneos/*.app
+        - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -R ios/App/build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r Ronahi.ipa Payload
+          
+   artifacts:
+  - ios/App/build/Build/Products/Release-iphoneos/*.app
+  - Ronahi.ipa
