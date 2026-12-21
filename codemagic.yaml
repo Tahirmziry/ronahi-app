@@ -12,30 +12,39 @@ workflows:
 
     scripts:
       - name: Install dependencies
-        script: npm install
+        script: |
+          npm install
 
       - name: Prepare web assets
-        script: npm run build
-
-      - name: Add iOS platform
-        script: npx cap add ios
-
-      - name: Sync iOS project
-        script: npx cap sync ios
-
-      - name: Validate Xcode project
         script: |
-          test -f ios/App/App.xcodeproj/project.pbxproj
+          npm run build
+
+      - name: Add iOS platform when missing
+        script: |
+          if [ ! -d "ios/App" ]; then
+            npx cap add ios
+          fi
+
+      - name: Sync Capacitor and install CocoaPods
+        script: |
+          npx cap sync ios
+          cd ios/App
+          pod install
+          cd ../..
+
+      - name: Validate iOS workspace
+        script: |
+          test -f ios/App/App.xcworkspace/contents.xcworkspacedata
           plutil -lint ios/App/App.xcodeproj/project.pbxproj
 
       - name: Build iOS app
         script: |
-          cd ios/App
-          xcodebuild -project App.xcodeproj \
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build \
+            -derivedDataPath ios/App/build \
             IPHONEOS_DEPLOYMENT_TARGET=15.0 \
             CODE_SIGNING_ALLOWED=NO
 
